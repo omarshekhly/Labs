@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>امتحانات ذروة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#EEF2FA;--card:#fff;--ink:#141B34;--ink2:#5B6684;--line:#DCE3F0;
+ --navy:#141B34;--navy2:#232D57;--pri:#5B5BF0;--pri2:#3F3FC9;--acc:#FF5D73;--gold:#FFC53D;--pos:#16A34A;--neg:#E11D48;--teal:#0EA5A4;
+ --display:'Cairo','Tajawal',system-ui,sans-serif;--body:'Tajawal','Cairo',system-ui,sans-serif;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7}
+body{min-height:100vh;background:var(--bg) radial-gradient(circle at 15% -10%,#DCE1FF 0,transparent 45%) no-repeat}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);line-height:1.35;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+#app{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(238,242,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.top h1{font-size:1.15rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib[hidden]{display:none!important}
+.ib{border:0;background:#fff;border-radius:12px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--line);font-size:1.1rem;flex:none}
+.xpchip{display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:99px;padding:4px 12px 4px 6px;font-weight:800;font-size:.9rem;flex:none}
+.xpchip i{font-style:normal;background:var(--gold);color:var(--navy);border-radius:99px;padding:0 8px;font-family:var(--display)}
+/* generic */
+.btn{border:0;border-radius:14px;padding:11px 22px;font-weight:800;font-family:var(--display);background:var(--pri);color:#fff;box-shadow:0 5px 0 var(--pri2);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pri2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.green{background:var(--pos);box-shadow:0 5px 0 #0F7A37}.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 5px 0 #C9930A}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.btn.red{background:var(--acc);box-shadow:0 5px 0 #B93248}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--line);border:1px solid var(--line)}
+.sec{font-size:1.2rem;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.sec::before{content:'';width:8px;height:22px;border-radius:4px;background:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:14px;font-weight:700;z-index:99;max-width:90%;text-align:center}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:1.12em;white-space:nowrap}
+.m sup{font-size:.68em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.05}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .18em}
+.fr>span{display:block;padding:0 .1em}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-inline-start:-.05em}
+.rt small{font-size:.55em;vertical-align:.9em;margin-right:-.35em}
+.ab{border-left:1.5px solid;border-right:1.5px solid;padding:0 .15em;margin:0 .08em}
+/* hero */
+.hero{background:linear-gradient(135deg,#141B34,#2B2F7A 55%,#5B5BF0);color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden;margin-top:16px}
+.hero::after{content:'';position:absolute;inset:auto -60px -80px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#FF5D7366,transparent 70%)}
+.hero h2{font-size:1.6rem}.hero p{margin:4px 0 0;opacity:.9}
+.lvl{display:flex;align-items:center;gap:12px;margin-top:16px;background:rgba(255,255,255,.1);border-radius:16px;padding:10px 12px;position:relative;z-index:1}
+.lvl .badge{width:52px;height:52px;flex:none;border-radius:16px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:1.4rem;transform:rotate(-6deg)}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc));border-radius:99px}
+.bar.dk{background:#E4E9F4}
+.namebox{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
+.namebox input{flex:1;min-width:0;border:0;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700}
+/* tiles */
+.ctile{position:relative;border:0;text-align:right;border-radius:22px;padding:16px;background:var(--c);color:#fff;box-shadow:0 6px 0 var(--cd);display:flex;gap:12px;align-items:flex-start;min-height:118px;overflow:hidden}
+.ctile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--cd)}
+.ctile .no{flex:none;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.95);color:var(--c);font-family:var(--display);font-weight:900;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+.ctile b{font-family:var(--display);font-size:1.15rem;display:block}.ctile small{opacity:.9;display:block}
+.ctile .en{font-size:.8rem;opacity:.75;direction:ltr;text-align:right}
+.ctile.soon{filter:grayscale(.7);opacity:.6}
+.ctile .soonb{position:absolute;bottom:10px;left:10px;background:#fff;color:#555;border-radius:99px;font-size:.72rem;padding:0 8px;font-weight:800}
+.ctile .bar{background:rgba(255,255,255,.25)}
+.feat{width:100%;border:0;text-align:right;border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:14px;color:#fff;position:relative;overflow:hidden}
+.feat h3{font-size:1.3rem}.feat p{margin:2px 0 0;opacity:.9;font-size:.92rem}
+.feat .fi{flex:none;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:rgba(255,255,255,.15)}
+.feat.race{background:linear-gradient(135deg,#1B1F3B,#3A1C5C 60%,#7A1E48);border:3px solid #FF5A5F;box-shadow:0 6px 0 #0E0F22}
+.feat.race::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#fff 0 12px,#111 12px 24px);opacity:.85}
+.feat.blitz{background:linear-gradient(135deg,#0B3B5C,#0EA5A4);box-shadow:0 6px 0 #07324d}
+.credit{margin:34px auto 0;text-align:center;background:linear-gradient(135deg,#141B34,#2B2F7A);color:#fff;border-radius:18px;padding:12px 16px;border:2px solid var(--gold);max-width:440px}
+.credit small{display:block;opacity:.8;font-size:.8rem}.credit b{display:block;color:var(--gold);font-size:1.12rem;margin:2px 0;font-family:var(--display)}.credit span{font-weight:700;font-size:.95rem}
+/* chapter */
+.cban{border-radius:24px;padding:18px;color:#fff;background:var(--c);box-shadow:0 6px 0 var(--cd);display:flex;gap:14px;align-items:center;margin-top:14px}
+.cban .no{width:64px;height:64px;flex:none;border-radius:18px;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:2rem}
+.cban h2{font-size:1.45rem}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.tool{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;text-align:right;box-shadow:0 3px 0 var(--line)}
+.tool .ti{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:#EEF0FF}
+.tool b{display:block;font-family:var(--display)}.tool small{color:var(--ink2);font-size:.8rem;line-height:1.3;display:block}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.node{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px 14px;text-align:right;box-shadow:0 4px 0 var(--line)}
+.node .dot{flex:none;width:52px;height:52px;border-radius:16px;background:var(--c,var(--pri));color:#fff;font-family:var(--display);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1rem;direction:ltr}
+.node .tx{flex:1;min-width:0}.node b{font-family:var(--display);display:block}.node small{color:var(--ink2)}
+.node.boss{border-color:var(--gold);background:#FFFBEB}
+.stars{display:inline-flex;gap:2px;flex:none}.stars svg{width:22px;height:22px}
+/* lesson */
+.lhead{display:flex;align-items:center;gap:10px;margin:14px 0}
+.lhead .bar{flex:1;height:12px}
+.scr{animation:fadein .3s}
+.learn{border-inline-start:6px solid var(--pri)}
+.learn h3,.ex h3{font-size:1.2rem;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:99px;padding:1px 10px;background:#EEF0FF;color:var(--pri2);font-family:var(--display)}
+.tag.ex{background:#FFF1D6;color:#9A5B00}.tag.chk{background:#DCFCE7;color:#166534}.tag.w{background:#FCE7F3;color:#9D174D}.tag.idea{background:#E0F2FE;color:#075985}
+.def{background:#F4F5FF;border-radius:14px;padding:10px 14px;margin:10px 0;border:1px dashed #B9BCF7}
+.note{background:#FFFBEB;border-radius:14px;padding:10px 14px;margin:10px 0;border:1px solid #FDE68A;font-size:.95rem}
+.ex{border-inline-start:6px solid #F59E0B}
+.prob{background:#FFF8EB;border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700}
+.steps{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:8px;counter-reset:st}
+.steps li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F8FAFC;border-radius:12px;padding:8px 12px;border:1px solid var(--line);animation:stepin .35s ease}
+.steps li::before{counter-increment:st;content:counter(st);width:26px;height:26px;flex:none;border-radius:50%;background:#F59E0B;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.steps li .sm{flex:1;min-width:150px;text-align:left;direction:ltr}
+.steps li .sn{color:#0369A1;font-size:.92rem;font-weight:700}
+@keyframes stepin{from{opacity:0;transform:translateX(-14px)}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.vocab{display:flex;flex-wrap:wrap;gap:6px}.vocab span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-weight:700;font-size:.88rem}
+/* questions */
+.qcard{margin-top:12px}
+.qtext{font-weight:700;font-size:1.08rem;margin-bottom:10px}
+.qmath{text-align:center;font-size:1.35rem;margin:6px 0 12px;background:#F4F6FB;border-radius:14px;padding:10px;overflow-x:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-weight:700;font-size:1.05rem;box-shadow:0 3px 0 var(--line);min-height:56px}
+.opt.ok{border-color:var(--pos);background:#DCFCE7}.opt.bad{border-color:var(--neg);background:#FFE4E6}
+.ansbox{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.disp{min-width:170px;min-height:58px;border-radius:14px;border:3px solid var(--pri);background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;direction:ltr;padding:4px 14px;font-family:var(--display)}
+.disp .ph{color:#B8C0D6}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:420px;margin:0 auto;direction:ltr}
+.pad button{border:0;background:#fff;border-radius:12px;height:50px;font-size:1.3rem;font-weight:800;box-shadow:0 3px 0 var(--line);border:1px solid var(--line);font-family:var(--display)}
+.pad button.op{background:#EEF0FF;color:var(--pri2)}.pad button.del{background:#FFE4E6;color:var(--neg)}
+.pad button:active{transform:translateY(2px)}
+.chkrow{text-align:center;margin-top:12px}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;animation:fadein .25s}
+.fb.good{background:#DCFCE7;border:2px solid #86EFAC}.fb.bad{background:#FFE4E6;border:2px solid #FDA4AF}
+.fb b{font-family:var(--display)}.fb .why{margin-top:4px;font-size:.95rem}
+.cmprow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:1.5rem;direction:ltr;margin:6px 0 14px}
+.cmprow .slot{width:62px;height:62px;border:3px dashed var(--pri);border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.cmpb{display:flex;justify-content:center;gap:12px;direction:ltr}
+.cmpb button{width:70px;height:60px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:1.8rem;font-weight:900;box-shadow:0 3px 0 var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:ltr}
+.chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;font-size:1.2rem;font-weight:800;min-width:64px;box-shadow:0 3px 0 var(--line)}
+.chip.used{opacity:.3}
+.ordans{min-height:62px;border:2px dashed var(--line);border-radius:14px;margin-bottom:10px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;direction:ltr;padding:6px}
+.qhead{display:flex;align-items:center;gap:10px;margin:12px 0}
+.qhead .bar{flex:1;height:12px}
+.hearts{font-size:1.1rem;letter-spacing:2px}
+.result{text-align:center}
+.result .big{font-family:var(--display);font-size:3rem;font-weight:900;color:var(--pri)}
+.result .stars svg{width:46px;height:46px}
+/* widgets */
+.wbox{background:#F8FAFF;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.wbox label{font-weight:800}
+.wrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--pri);height:30px}
+.wout{text-align:center;font-size:1.3rem;font-weight:800;background:#fff;border-radius:12px;padding:10px;border:2px solid var(--line);margin-top:8px;overflow-x:auto}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.wbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.wbtn.on{border-color:var(--pri);background:#EEF0FF}
+.wbtn.ok{border-color:var(--pos);background:#DCFCE7}.wbtn.bad{border-color:var(--neg);background:#FFE4E6}
+svg.wsvg{width:100%;height:auto;display:block;touch-action:none}
+.sum h3{color:var(--pri2);margin:14px 0 6px}
+.sum ul{margin:0;padding-inline-start:20px}
+.empty{text-align:center;padding:30px}
+@media (max-width:520px){html,body{font-size:16px}.hero h2{font-size:1.3rem}.pad button{height:46px}.disp{font-size:1.35rem}}
+
+.top small{display:block;color:var(--ink2);font-size:.8rem;line-height:1.2}
+.demo{background:#FEF3C7;border-bottom:1px solid #FCD34D;padding:6px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:.9rem;justify-content:center}
+.demo button{border:1px solid #D97706;background:#fff;border-radius:10px;padding:3px 10px;font-weight:700}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.xin{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;background:#fff}
+.xin:focus{outline:none;border-color:var(--pri)}
+.xl{display:block;font-weight:800;margin:12px 0 4px}
+.opt.sel,.cmpb button.sel{border-color:var(--pri);background:#E0E7FF;box-shadow:0 3px 0 #A5B4FC}
+.xbar{position:sticky;top:58px;z-index:15;display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:18px;padding:10px 14px;margin-top:12px}
+.xbar .bar{background:rgba(255,255,255,.2)}.xbar small{opacity:.85}
+.xtimer{font-family:var(--display);font-weight:900;font-size:1.7rem;background:rgba(255,255,255,.12);border-radius:12px;padding:2px 12px;min-width:96px;text-align:center;direction:ltr}
+.xtimer.low{background:#E11D48;animation:rpulse 1s infinite}
+@keyframes rpulse{50%{transform:scale(1.06)}}
+.xmap{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;direction:ltr;justify-content:flex-end}
+.xmap button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800}
+.xmap button.done{background:#DCFCE7;border-color:#86EFAC}.xmap button.cur{border-color:var(--pri);box-shadow:0 0 0 3px #C7D2FE}
+.xsv{text-align:center;color:var(--ink2);font-size:.85rem;margin-top:8px}
+.xrev{margin-top:10px}.xrev.ok{border-inline-start:6px solid var(--pos)}.xrev.no{border-inline-start:6px solid var(--neg)}
+.xa{display:block;color:#166534;font-weight:700;margin-top:4px;font-size:.92rem}
+.xlist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.xex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.xex h3{font-size:1.15rem}
+.xchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.xchips span{background:#F1F5F9;border-radius:99px;padding:1px 10px;font-size:.85rem;font-weight:700}
+.xchips .on{background:#DCFCE7}.xchips .off{background:#FFE4E6}
+.xbtns{display:flex;gap:8px;flex-wrap:wrap}.xbtns .btn{padding:8px 14px;font-size:.92rem}
+.xmodal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.xmodal .card{max-width:520px;width:100%}
+.xopts{display:flex;flex-direction:column;gap:6px;margin-top:12px}.xopts label{font-weight:700}
+.xg{margin-bottom:10px}.xg summary{cursor:pointer;list-style:none}.xg summary::before{content:'▸ ';color:var(--pri)}.xg[open] summary::before{content:'▾ '}
+.xqs{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:520px;overflow:auto}
+.xq{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#FAFBFF;cursor:pointer}
+.xq input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--pri)}
+.xq .qmath,.xq .m{font-size:1.05rem}
+.xch{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.xch span{border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:.9rem}.xch .ok{border-color:#86EFAC;background:#DCFCE7}
+.xsel{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--pri);border-radius:18px;padding:10px 14px;margin-top:14px;box-shadow:0 -4px 20px rgba(0,0,0,.08);flex-wrap:wrap}
+.xstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.xstats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}.xstats b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--pri)}.xstats small{color:var(--ink2)}
+.xt{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}.xt th{background:#EEF0FF;padding:8px;text-align:right}.xt td{padding:8px;border-bottom:1px solid var(--line)}
+.xt tr.live{background:#FFFBEB}.xt .warn{color:var(--neg);font-weight:900}
+.xan{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.xanh{display:flex;gap:6px;margin-bottom:6px;font-size:.92rem}
+</style></head><body>
+<div class="top"><div class="in"><button class="ib" id="hm" aria-label="الرئيسية">🏠</button><div style="flex:1;min-width:0"><h1 id="xt">ذروة</h1><small id="xs"></small></div></div></div>
+<div id="demo" class="demo" hidden>🧪 وضع التجربة: البيانات في هذا المتصفح فقط <button id="dt">واجهة المدرّس</button><button id="ds">واجهة الطالب</button><button id="dr">مسح التجربة</button></div>
+<div class="wrap"><div id="app"></div></div><div class="toast" id="toast" hidden></div>
+<div hidden><button id="back"></button><span id="ttl"></span><button id="snd"></button><span id="xpc"></span></div>
+<script>
+/* ================= ذروة: النواة ================= */
+const $=s=>document.querySelector(s);
+const ar=x=>String(x);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rnz=(a,b)=>{let v=0;while(!v)v=ri(a,b);return v;};
+const KEY='thirwa7_v1';
+let S={name:'',xp:0,stars:{},best:{},mistakes:[],sound:true,days:[],car:null,race:{},blitz:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let toastT=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400);}
+const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'#FFC53D':'#DCE3F0'}" stroke="${on?'#E0A100':'#C5CEE0'}" stroke-width="1"/></svg>`;
+function starsHTML(n){return `<span class="stars" aria-label="${n} من 3 نجوم">${STAR(n>=1)+STAR(n>=2)+STAR(n>=3)}</span>`;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---------- الصوت ---------- */
+let actx=null;
+function AC(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}return actx;}
+function tone(f,t,d,type,vol){if(!S.sound)return;const a=AC();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+(t||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.12,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.05);}catch(e){}}
+function sfx(ok){if(ok){tone(660,0,.13,'triangle');tone(880,.1,.13,'triangle');tone(1320,.2,.2,'triangle');}else{tone(300,0,.18,'square',.06);tone(200,.16,.28,'square',.06);}}
+document.addEventListener('pointerdown',()=>{AC();},{once:true});
+
+/* ---------- الكسور ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+class F{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=gcd(n,d);this.n=n/g;this.d=d/g;}
+ static of(x){if(x instanceof F)return x;if(typeof x==='number'){if(Number.isInteger(x))return new F(x,1);const s=String(x);if(/e/.test(s))return new F(Math.round(x*1e6),1e6);const k=(s.split('.')[1]||'').length;return new F(Math.round(x*10**k),10**k);}return parseF(x);}
+ add(o){o=F.of(o);return new F(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){o=F.of(o);return new F(this.n*o.d-o.n*this.d,this.d*o.d);}
+ mul(o){o=F.of(o);return new F(this.n*o.n,this.d*o.d);}div(o){o=F.of(o);if(!o.n)return NaN;return new F(this.n*o.d,this.d*o.n);}
+ neg(){return new F(-this.n,this.d);}abs(){return new F(Math.abs(this.n),this.d);}
+ pow(k){if(!Number.isInteger(k))return Math.pow(this.v,k);let r=new F(1);const b=k<0?new F(this.d,this.n):this;for(let i=0;i<Math.abs(k);i++)r=r.mul(b);return r;}
+ get v(){return this.n/this.d;}eq(o){o=F.of(o);return this.n*o.d===o.n*this.d;}
+ toString(){return this.d===1?String(this.n):this.n+'/'+this.d;}}
+function parseF(s){s=String(s).trim().replace(/−/g,'-').replace(/\s+/g,'');if(!s)return null;
+ let m=s.match(/^(-?)(\d+)\/(\d+)$/);if(m){if(+m[3]===0)return null;return new F((m[1]?-1:1)*+m[2],+m[3]);}
+ m=s.match(/^(-?)(\d*)\.?(\d*)$/);if(m&&(m[2]||m[3])){const k=m[3].length;return new F((m[1]?-1:1)*(+(m[2]||0)*10**k+(+(m[3]||0))),10**k);}
+ return null;}
+function fH(x,dec){/* عرض عدد/كسر */if(typeof x==='number'&&!Number.isInteger(x)&&dec)return `<span class="m">${String(+x.toFixed(4)).replace('-','−')}</span>`;
+ const f=F.of(x);if(!(f instanceof F))return String(x);if(f.d===1)return `<span class="m">${String(f.n).replace('-','−')}</span>`;
+ return `<span class="m">${f.n<0?'−':''}<span class="fr"><span>${Math.abs(f.n)}</span><span>${f.d}</span></span></span>`;}
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+/* ---------- محلّل العبارات: يعرض ويحسب ----------
+ الصيغة: + - * / ^ ( ) abs() sqrt() cbrt() fr(a,b) ، أرقام عشرية، متغيرات بحرف كبير، ضرب ضمني 3X و6(Y+3)  */
+function parseExpr(src){let i=0;const s=src.replace(/\s+/g,'');
+ const peek=()=>s[i],eat=c=>{if(s[i]===c){i++;return true;}return false;};
+ function expr(){let n=term();while(peek()==='+'||peek()==='-'){const op=s[i++];n={t:'bin',op,a:n,b:term()};}return n;}
+ function term(){let n=unary();for(;;){const c=peek();if(c==='*'||c==='/'||c===':'){i++;n={t:'bin',op:c==='*'?'*':'/',a:n,b:unary()};}
+   else if(c&&/[A-Za-z(]/.test(c)){n={t:'imp',a:n,b:unary()};}
+   else break;}return n;}
+ function unary(){if(eat('-'))return{t:'neg',a:unary()};return power();}
+ function power(){let b=prim();if(eat('^')){const e=unary2();return{t:'pow',a:b,b:e};}return b;}
+ function unary2(){if(eat('-'))return{t:'neg',a:prim()};return prim();}
+ function prim(){const r=s.slice(i);let m;
+  if(m=r.match(/^(abs|sqrt|cbrt)\(/)){i+=m[0].length;const a=expr();eat(')');return{t:m[1],a};}
+  if(m=r.match(/^fr\(/)){i+=3;const a=expr();eat(',');const b=expr();eat(')');return{t:'frac',a,b};}
+  if(eat('(')){const a=expr();eat(')');return{t:'par',a};}
+  if(m=r.match(/^\d+(\.\d+)?/)){i+=m[0].length;return{t:'num',v:m[0]};}
+  if(m=r.match(/^[A-Za-z]/)){i++;return{t:'var',v:m[0]};}
+  throw new Error('bad expr '+src+' at '+i);}
+ const n=expr();if(i<s.length)throw new Error('trailing '+src);return n;}
+const MI='−';
+function eH(n){switch(n.t){
+ case 'num':return n.v;
+ case 'var':return `<i>${n.v}</i>`;
+ case 'neg':return MI+eH(n.a);
+ case 'par':return '('+eH(n.a)+')';
+ case 'bin':return eH(n.a)+` ${n.op==='*'?'×':n.op==='/'?'÷':n.op==='-'?MI:'+'} `+eH(n.b);
+ case 'imp':return eH(n.a)+eH(n.b);
+ case 'pow':return eH(n.a)+`<sup>${eH(n.b)}</sup>`;
+ case 'abs':return `<span class="ab">${eH(n.a)}</span>`;
+ case 'sqrt':return `<span class="rt">√<span>${eH(n.a)}</span></span>`;
+ case 'cbrt':return `<span class="rt"><small>3</small>√<span>${eH(n.a)}</span></span>`;
+ case 'frac':return fr(eH(n.a),eH(n.b));}}
+function root(v,k){const x=v instanceof F?v.v:v;const r=k===2?Math.sqrt(x):Math.cbrt(x);const rr=Math.round(r);if(Math.abs(rr**k-x)<1e-9&&(!(v instanceof F)||v.d===1))return new F(rr);
+ if(v instanceof F){const a=root(new F(v.n),k),b=root(new F(v.d),k);if(a instanceof F&&b instanceof F)return a.div(b);}return r;}
+function eV(n,env){const T=x=>x instanceof F?x:F.of(x);const num=x=>x instanceof F?x.v:x;
+ switch(n.t){case 'num':return F.of(n.v);case 'var':{const v=env&&env[n.v];if(v===undefined)throw new Error('var '+n.v);return F.of(v);}
+ case 'neg':{const a=eV(n.a,env);return a instanceof F?a.neg():-a;}
+ case 'par':return eV(n.a,env);
+ case 'bin':case 'imp':{const a=eV(n.a,env),b=eV(n.b,env),op=n.t==='imp'?'*':n.op;if(a instanceof F&&b instanceof F)return op==='+'?a.add(b):op==='-'?a.sub(b):op==='*'?a.mul(b):a.div(b);
+   const x=num(a),y=num(b);return op==='+'?x+y:op==='-'?x-y:op==='*'?x*y:x/y;}
+ case 'pow':{const a=eV(n.a,env),b=eV(n.b,env);const k=num(b);return a instanceof F?a.pow(k):Math.pow(a,k);}
+ case 'abs':{const a=eV(n.a,env);return a instanceof F?a.abs():Math.abs(a);}
+ case 'sqrt':return root(eV(n.a,env),2);case 'cbrt':return root(eV(n.a,env),3);
+ case 'frac':{const a=eV(n.a,env),b=eV(n.b,env);return a instanceof F&&b instanceof F?a.div(b):num(a)/num(b);}}}
+const EC={};function ex(src){return EC[src]||(EC[src]=parseExpr(src));}
+const M=src=>`<span class="m">${eH(ex(src))}</span>`;
+const EV=(src,env)=>eV(ex(src),env);
+/* معادلة/مقارنة: نص يحوي = */
+const MLT=src=>`<span class="m">${src.split('<').map(p=>eH(ex(p))).join(' &lt; ')}</span>`;
+const ME=src=>`<span class="m">${src.split('=').map(p=>p.trim()?eH(ex(p)):'').join(' = ')}</span>`;
+
+/* ---------- المستوى و XP ---------- */
+const LEVELS=[[0,'مبتدئ'],[150,'مستكشف'],[400,'متمكّن'],[800,'محترف'],[1400,'خبير'],[2200,'عبقري'],[3300,'أسطورة الرياضيات']];
+function lvl(){let i=0;for(let k=0;k<LEVELS.length;k++)if(S.xp>=LEVELS[k][0])i=k;const nx=LEVELS[i+1];return{i,name:LEVELS[i][1],next:nx,pct:nx?Math.round((S.xp-LEVELS[i][0])/(nx[0]-LEVELS[i][0])*100):100};}
+function addXP(n){if(!n)return;const before=lvl().i;S.xp=Math.max(0,(S.xp||0)+n);const d=new Date().toISOString().slice(0,10);if(!S.days.includes(d)){S.days.push(d);S.days=S.days.slice(-60);}save();hudXP();
+ const L=lvl();if(L.i>before){setTimeout(()=>{toast(`🎉 ارتقيت إلى مستوى «${L.name}»!`);[523,659,784,1047].forEach((f,k)=>tone(f,k*.12,.25,'triangle'));},300);}}
+function streak(){const ds=new Set(S.days);let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(ds.has(k)){n++;d.setDate(d.getDate()-1);}else{if(n===0){d.setDate(d.getDate()-1);if(ds.has(d.toISOString().slice(0,10))){continue;}}break;}}return n;}
+function hudXP(){const L=lvl();const c=$('#xpc');if(c)c.innerHTML=`<i>${L.i+1}</i><span>${S.xp||0} XP</span>`;}
+function addMist(id){if(id&&!S.mistakes.includes(id)){S.mistakes.push(id);save();}}
+
+/* ---------- التوجيه ---------- */
+let R={v:'home'};const HIST=[];
+function go(r,noPush){if(!noPush)HIST.push(R);R=r;render();window.scrollTo(0,0);}
+function back(){const r=HIST.pop();R=r||{v:'home'};render();window.scrollTo(0,0);}
+function topbar(t,showBack=true){$('#ttl').textContent=t;$('#back').hidden=!showBack;}
+$('#back').onclick=()=>{if(typeof onBack==='function'&&onBack()===false)return;back();};
+let onBack=null;
+$('#snd').onclick=()=>{S.sound=!S.sound;save();$('#snd').textContent=S.sound?'🔊':'🔇';if(window.RACE_MUTE)window.RACE_MUTE();};
+$('#snd').textContent=S.sound?'🔊':'🔇';
+</script>
+
+<script>
+/* ================= الأسئلة ================= */
+const PRAISE=['أحسنت!','ممتاز!','جواب دقيق!','رائع يا بطل!','عبقري!','إجابة ذكية!'];
+const OOPS=['لا بأس، لنرَ الحل.','قريب! راجع الخطوات.','الخطأ طريق التعلّم.'];
+function qTitle(q){return q.q||(q.type==='cmp'?'قارن مستعملاً الرموز ( &lt; ، &gt; ، = ):':q.type==='order'?(q.dir==='asc'?'رتّب من الأصغر إلى الأكبر (اضغط بالترتيب):':'رتّب من الأكبر إلى الأصغر (اضغط بالترتيب):'):'');}
+function ansHTML(q){if(q.type==='num')return q.ah||fH(q.a);if(q.type==='mc')return q.choices[q.a];if(q.type==='cmp')return `<span class="m">${q.x} ${q.g==='<'?'&lt;':q.g==='>'?'&gt;':'='} ${q.y}</span>`;
+ if(q.type==='order'){const it=q.items.slice().sort((a,b)=>q.dir==='asc'?a.v-b.v:b.v-a.v);return `<span class="m">${it.map(x=>x.h).join(' , ')}</span>`;}return '';}
+/* host, q, cb(ok) , opt:{noFb} */
+function renderQ(host,q,cb,opt){opt=opt||{};
+ host.innerHTML=`<div class="qtext">${qTitle(q)}</div>${q.m?`<div class="qmath">${q.m}</div>`:''}${q.fig||''}<div class="qbody"></div><div class="fb" hidden></div>`;
+ const body=host.querySelector('.qbody'),fb=host.querySelector('.fb');let done=false;
+ function finish(ok){if(done)return;done=true;sfx(ok);
+  if(!opt.noFb){fb.hidden=false;fb.className='fb '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?pick(PRAISE):pick(OOPS)}</b>${!ok?`<div>الجواب الصحيح: ${ansHTML(q)}</div>`:''}${q.why?`<div class="why">${q.why}</div>`:''}`;}
+  cb(ok);}
+ host.finish=finish;
+ if(q.type==='mc'){const order=q.keep?q.choices.map((_,i)=>i):shuffle(q.choices.map((_,i)=>i));
+  body.innerHTML=`<div class="opts">${order.map(i=>`<button class="opt" data-i="${i}">${q.choices[i]}</button>`).join('')}</div>`;
+  body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===q.a;body.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok');});if(!ok)b.classList.add('bad');finish(ok);});}
+ else if(q.type==='num'){let s='';
+  const allowF=q.frac!==false,allowD=q.dec!==false;
+  body.innerHTML=`<div class="ansbox">${q.pre?`<span class="m" style="font-size:1.3rem">${q.pre}</span>`:''}<div class="disp" aria-live="polite"></div>${q.unit?`<b>${q.unit}</b>`:''}</div>
+  <div class="pad">${[7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button class="op" data-d="-">−</button><button class="del" data-k="x" aria-label="مسح">⌫</button>${[4,5,6].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button class="op" data-d="." ${allowD?'':'disabled'}>.</button><button class="op" data-d="/" ${allowF?'':'disabled'} aria-label="كسر">⁄</button>${[1,2,3].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="0">0</button><button class="op" data-k="c" aria-label="مسح الكل">C</button></div>
+  <div class="chkrow"><button class="btn green" id="chk" disabled>تحقّق</button></div>`;
+  const disp=body.querySelector('.disp'),chk=body.querySelector('#chk');
+  const draw=()=>{const m=s.match(/^(-?)(\d*)\/(\d*)$/);disp.innerHTML=!s?'<span class="ph">؟</span>':m?`${m[1]?'−':''}<span class="fr"><span>${m[2]||'&nbsp;'}</span><span>${m[3]||'&nbsp;'}</span></span>`:s.replace('-','−');chk.disabled=!parseF(s);};
+  const key=d=>{if(done)return;if(d==='x')s=s.slice(0,-1);else if(d==='c')s='';else if(d==='-'){s=s.startsWith('-')?s.slice(1):'-'+s;}
+   else if(d==='.'){if(!/[.\/]/.test(s))s+=(s===''||s==='-'?'0':'')+'.';}else if(d==='/'){if(!/[.\/]/.test(s)&&/\d$/.test(s))s+='/';}
+   else if(s.replace(/[^\d]/g,'').length<12)s+=d;draw();};
+  body.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>key(b.dataset.d||b.dataset.k));
+  const kd=e=>{if(!document.body.contains(body)){window.removeEventListener('keydown',kd);return;}if(done)return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-'||e.key==='−')key('-');else if(e.key==='.')key('.');else if(e.key==='/')key('/');else if(e.key==='Backspace'){key('x');e.preventDefault();}else if(e.key==='Enter'&&!chk.disabled){chk.click();e.preventDefault();}};
+  window.addEventListener('keydown',kd);
+  chk.onclick=()=>{const v=parseF(s);if(!v)return;const a=F.of(q.a);let ok=a instanceof F?v.eq(a):Math.abs(v.v-a)<1e-9;if(ok&&q.needSimple&&v.d!==F.of(q.a).d)ok=false;
+   body.querySelectorAll('.pad button').forEach(b=>b.disabled=true);chk.disabled=true;disp.style.borderColor=ok?'var(--pos)':'var(--neg)';window.removeEventListener('keydown',kd);finish(ok);};
+  draw();}
+ else if(q.type==='cmp'){const E=c=>c==='<'?'&lt;':c==='>'?'&gt;':'=';
+  body.innerHTML=`<div class="cmprow"><span class="m">${q.x}</span><span class="slot">؟</span><span class="m">${q.y}</span></div><div class="cmpb">${['<','=','>'].map(c=>`<button data-g="${c}" aria-label="${c==='<'?'أصغر من':c==='>'?'أكبر من':'يساوي'}">${E(c)}</button>`).join('')}</div>`;
+  body.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const sl=body.querySelector('.slot');sl.innerHTML=E(b.dataset.g);body.querySelectorAll('[data-g]').forEach(x=>x.disabled=true);const ok=b.dataset.g===q.g;sl.style.borderColor=sl.style.color=ok?'var(--pos)':'var(--neg)';finish(ok);});}
+ else if(q.type==='order'){const pool=shuffle(q.items.map((_,i)=>i));let seq=[];
+  body.innerHTML=`<div class="ordans"></div><div class="chips">${pool.map(i=>`<button class="chip" data-o="${i}"><span class="m">${q.items[i].h}</span></button>`).join('')}</div><div class="chkrow"><button class="btn ghost" id="ors">ابدأ من جديد</button></div>`;
+  const ans=body.querySelector('.ordans');
+  body.querySelector('#ors').onclick=()=>{if(done)return;seq=[];ans.innerHTML='';body.querySelectorAll('.chip').forEach(c=>c.classList.remove('used'));};
+  body.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(done||b.classList.contains('used'))return;seq.push(+b.dataset.o);b.classList.add('used');ans.innerHTML=seq.map(i=>`<span class="chip"><span class="m">${q.items[i].h}</span></span>`).join('');
+   if(seq.length===q.items.length){const vs=seq.map(i=>q.items[i].v);const ok=vs.every((v,k)=>k===0||(q.dir==='asc'?vs[k-1]<=v:vs[k-1]>=v));finish(ok);}});}
+}
+
+/* ================= السجل ================= */
+const CH={};const CHAPTERS=[
+ [1,'الأعداد الصحيحة','Integers','#5B5BF0','#3F3FC9'],[2,'الأعداد النسبية','Rational Numbers','#0EA5A4','#0B7C7B'],[3,'متعددة الحدود','Polynomials','#F97316','#C2570C'],
+ [4,'الجمل المفتوحة','Open Sentences','#E11D48','#A3102F'],[5,'الهندسة','Geometry','#16A34A','#0F7A37'],[6,'القياس: المساحات والحجوم','Areas and Volumes','#9333EA','#6B21A8'],[7,'الإحصاء والاحتمالات','Statistics and Probability','#0284C7','#075985']];
+function regCH(n,o){const c=CHAPTERS[n-1];Object.assign(o,{n,title:c[1],en:c[2],c:c[3],cd:c[4]});CH[n]=o;
+ o.lessons.forEach((l,i)=>{l.idx=i;l.c=n;(l.quiz||[]).forEach((q,k)=>{q.id=`L${l.id}-q${k}`;});l.screens.forEach((s,k)=>{if(s.q)s.q.id=`L${l.id}-c${k}`;});});
+ (o.test||[]).forEach((q,k)=>q.id=`T${n}-${k}`);(o.pre||[]).forEach((q,k)=>q.id=`P${n}-${k}`);}
+function genFrom(l,n){const out=[];const gs=l.gen||[];if(!gs.length)return out;let k=0;while(out.length<n&&k<n*4){const g=gs[k%gs.length];k++;try{const q=g();if(q){q.gen=1;q.lid=l.id;out.push(q);}}catch(e){console.error(e);}}return out;}
+function chGen(c,n){const ls=CH[c].lessons.filter(l=>l.gen&&l.gen.length);const out=[];let k=0;while(out.length<n&&k<n*3){const l=ls[k%ls.length];k++;out.push(...genFrom(l,1));}return shuffle(out);}
+function chStars(c){return CH[c].lessons.reduce((a,l)=>a+(S.stars['L'+l.id]||0),0)+(S.stars['T'+c]||0);}
+function chMax(c){return CH[c].lessons.length*3+3;}
+
+/* ================= الواجهات ================= */
+function render(){onBack=null;hudXP();const app=$('#app');app.style.animation='none';void app.offsetWidth;app.style.animation='';
+ (VIEWS[R.v]||VIEWS.home)(app);}
+const VIEWS={};
+const CREDIT=`<div class="credit"><small>تصميم</small><b>م.م. ضحى ضياء الزبيدي</b><span>رئيس مهندسين</span></div>`;
+VIEWS.home=function(app){topbar('ذروة · رياضيات الأول المتوسط',false);const L=lvl(),st=streak();
+ app.innerHTML=`<div class="hero"><h2>${S.name?`أهلاً يا ${esc(S.name)} 👋`:'أهلاً بك في «ذروة» 👋'}</h2><p>منصة رياضيات الصف الأول المتوسط: دروس تفاعلية، تحديات، وسباقات. كل جواب صحيح يقرّبك من القمة!</p>
+ <div class="lvl"><div class="badge">${L.i+1}</div><div style="flex:1;min-width:0"><b>المستوى: ${L.name}</b><div class="bar"><i style="width:${L.pct}%"></i></div><small style="opacity:.85">${L.next?`${L.next[0]-S.xp} XP للوصول إلى «${L.next[1]}»`:'وصلت إلى القمة!'}</small></div><div style="text-align:center;flex:none"><div style="font-size:1.5rem">🔥</div><small><b>${st}</b> يوم</small></div></div>
+ <div class="namebox"><input id="nm" maxlength="20" placeholder="اكتب اسمك" value="${esc(S.name||'')}"><button class="btn gold" id="nmb">حفظ</button></div></div>
+ <h2 class="sec">الألعاب والتحديات</h2>
+ <button class="feat race" id="raceb"><span class="fi">🏎️</span><span style="flex:1"><h3>لعبة الفصول: سباق ذروة</h3><p>سباق لكل فصل: محطات مفاجئة، أسئلة بوقت محدد، قلوب، كومبو ونيترو. اكسر رقمك القياسي!</p></span></button>
+ <div style="height:12px"></div>
+ <button class="feat blitz" id="blitzb"><span class="fi">⚡</span><span style="flex:1"><h3>تحدي البرق</h3><p>٦٠ ثانية: أجب عن أكبر عدد من الأسئلة. كل جواب صح متتالٍ يضاعف نقاطك!</p></span></button>
+ <h2 class="sec">فصول الكتاب</h2>
+ <div class="grid">${CHAPTERS.map(([n,t,en,c,cd])=>{const ok=!!CH[n];const pc=ok?Math.round(chStars(n)/chMax(n)*100):0;return `<button class="ctile ${ok?'':'soon'}" style="--c:${c};--cd:${cd}" data-c="${n}">${ok?'':'<span class="soonb">قريباً</span>'}<span class="no">${n}</span><span style="flex:1;min-width:0"><b>${t}</b><span class="en">${en}</span>${ok?`<small>${CH[n].lessons.length} دروس · ${chStars(n)} من ${chMax(n)} ⭐</small><div class="bar"><i style="width:${pc}%"></i></div>`:'<small>قيد الإعداد</small>'}</span></button>`;}).join('')}</div>
+ ${CREDIT}`;
+ $('#nmb').onclick=()=>{S.name=$('#nm').value.trim().slice(0,20);save();toast(S.name?`أهلاً يا ${S.name}!`:'تم الحفظ');render();};
+ $('#raceb').onclick=()=>go({v:'race'});$('#blitzb').onclick=()=>go({v:'blitz'});
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{CH[b.dataset.c]?go({v:'chapter',c:+b.dataset.c}):toast('هذا الفصل قيد الإعداد');});};
+
+VIEWS.chapter=function(app){const C=CH[R.c];topbar('الفصل '+C.n+': '+C.title);
+ const mc=S.mistakes.filter(m=>m.c===C.n).length;const rb=(S.race||{})['c'+C.n];
+ app.innerHTML=`<div class="cban" style="--c:${C.c};--cd:${C.cd}"><span class="no">${C.n}</span><div style="flex:1;min-width:0"><h2>${C.title}</h2><div style="opacity:.85;direction:ltr;text-align:right">${C.en}</div><div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:${Math.round(chStars(C.n)/chMax(C.n)*100)}%"></i></div><small>${chStars(C.n)} من ${chMax(C.n)} نجمة</small></div></div>
+ <div class="tools">
+  <button class="tool" id="preb"><span class="ti">🧭</span><span><b>الاختبار القبلي</b><small>راجع ما تحتاجه قبل البدء</small></span></button>
+  <button class="tool" id="sumb"><span class="ti">📒</span><span><b>ملخص الفصل</b><small>كل القواعد في صفحة واحدة</small></span></button>
+  <button class="tool" id="racb"><span class="ti">🏎️</span><span><b>سباق الفصل</b><small>${rb?`رقمك القياسي: ${rb.best} نقطة`:'العب وراجع الفصل كله'}</small></span></button>
+  <button class="tool" id="mistb"><span class="ti">📕</span><span><b>دفتر أخطائي (${mc})</b><small>أسئلة أخطأت فيها</small></span></button>
+ </div>
+ <h2 class="sec">الدروس</h2>
+ <ol class="path">${C.lessons.map((l,i)=>`<li><button class="node" data-l="${i}" style="--c:${C.c}"><span class="dot">${l.id}</span><span class="tx"><b>${l.title}</b><small>صفحة ${l.page} · ${l.screens.length} شاشات تفاعلية</small></span>${starsHTML(S.stars['L'+l.id]||0)}</button></li>`).join('')}
+ <li><button class="node boss" id="testb" style="--c:#E0A100"><span class="dot">🏆</span><span class="tx"><b>اختبار الفصل</b><small>أسئلة من اختبار الفصل في الكتاب</small></span>${starsHTML(S.stars['T'+C.n]||0)}</button></li></ol>`;
+ app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go({v:'lesson',c:C.n,l:+b.dataset.l,s:0}));
+ $('#testb').onclick=()=>go({v:'quiz',mode:'test',c:C.n});$('#preb').onclick=()=>go({v:'quiz',mode:'pre',c:C.n});
+ $('#sumb').onclick=()=>go({v:'summary',c:C.n});$('#racb').onclick=()=>go({v:'rplay',c:C.n});
+ $('#mistb').onclick=()=>{if(!mc){toast('دفترك نظيف! أحسنت');return;}go({v:'quiz',mode:'mist',c:C.n});};};
+
+VIEWS.summary=function(app){const C=CH[R.c];topbar('ملخص الفصل '+C.n);
+ app.innerHTML=`<div class="card sum" style="margin-top:14px"><h2>📒 ${C.title}</h2>${C.summary.map(([h,pts])=>`<h3>${h}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul>`).join('')}</div>`;};
+
+/* ---------- الدرس ---------- */
+VIEWS.lesson=function(app){const C=CH[R.c],l=C.lessons[R.l];const scr=[{k:'intro'}].concat(l.screens);const si=Math.max(0,Math.min(R.s|0,scr.length-1));const s=scr[si];
+ topbar(`الدرس [${l.id}]`);
+ let body='';
+ if(s.k==='intro')body=`<div class="card learn"><h3><span class="tag idea">فكرة الدرس</span>${l.title}</h3><div style="direction:ltr;text-align:right;color:var(--ink2);margin-top:-4px">${l.en}</div>
+   ${l.story?`<div class="prob" style="margin-top:12px">💡 تعلّم: ${l.story}</div>`:''}<ul>${l.idea.map(x=>`<li>${x}</li>`).join('')}</ul><div class="vocab">${l.vocab.map(v=>`<span>${v}</span>`).join('')}</div>
+   <div class="note">في هذا الدرس ${l.screens.length} شاشات: شرح، أمثلة تكشف خطواتها بنفسك، أدوات تجرّبها، وأسئلة سريعة. ثم اختبار الدرس.</div></div>`;
+ else if(s.k==='learn')body=`<div class="card learn"><h3><span class="tag">شرح</span>${s.h}</h3>${s.b}</div>`;
+ else if(s.k==='ex')body=`<div class="card ex"><h3><span class="tag ex">مثال</span>${s.h}</h3>${s.p?`<div class="prob">${s.p}</div>`:''}<ol class="steps" id="steps"></ol><div class="chkrow"><button class="btn gold" id="nstep">اكشف الخطوة الأولى 👀</button></div>${s.a?`<div class="note" id="exa" hidden>✅ ${s.a}</div>`:''}</div>`;
+ else if(s.k==='w')body=`<div class="card"><h3><span class="tag w">جرّب بنفسك</span>${s.h}</h3>${s.b||''}<div id="wg"></div></div>`;
+ else if(s.k==='chk')body=`<div class="card"><h3><span class="tag chk">تأكّد من فهمك</span></h3><div class="qcard" id="qc"></div></div>`;
+ const last=si===scr.length-1;
+ app.innerHTML=`<div class="lhead"><b style="font-family:var(--display)">${l.title}</b></div><div class="lhead"><span>${si+1}/${scr.length}</span><div class="bar dk"><i style="width:${Math.round((si+1)/scr.length*100)}%;background:${C.c}"></i></div></div>
+ <div class="scr">${body}</div>
+ <div class="nav"><button class="btn ghost" id="prv" ${si?'':'disabled'}>السابق</button>${last?`<button class="btn green" id="nxt">اختبار الدرس 🎯</button>`:`<button class="btn" id="nxt">التالي</button>`}</div>
+ <div class="nav" style="justify-content:center"><button class="btn ghost" id="prac" style="font-size:.9rem">🔁 تدرّب أكثر على هذا الدرس</button></div>`;
+ $('#prv').onclick=()=>go({v:'lesson',c:R.c,l:R.l,s:si-1},true);
+ $('#nxt').onclick=()=>last?go({v:'quiz',mode:'lesson',c:R.c,l:R.l}):go({v:'lesson',c:R.c,l:R.l,s:si+1},true);
+ $('#prac').onclick=()=>go({v:'quiz',mode:'prac',c:R.c,l:R.l});
+ if(s.k==='ex'){let k=0;const ol=$('#steps'),nb=$('#nstep');nb.onclick=()=>{const st=s.s[k];ol.insertAdjacentHTML('beforeend',`<li><span class="sm">${st[0]}</span>${st[1]?`<span class="sn">${st[1]}</span>`:''}</li>`);k++;tone(500+k*60,0,.08,'triangle');
+   if(k>=s.s.length){nb.remove();const a=$('#exa');if(a)a.hidden=false;}else nb.textContent='الخطوة التالية ←';};}
+ if(s.k==='w'){try{WID[s.w]($('#wg'),s.p||{});}catch(e){console.error(e);$('#wg').textContent='تعذّر تحميل الأداة';}}
+ if(s.k==='chk'){renderQ($('#qc'),s.q,ok=>{if(ok)addXP(3);else addMist2(s.q,R.c);});}};
+function addMist2(q,c){if(!q)return;const id=q.id||('g'+Date.now()+Math.random());if(S.mistakes.some(m=>m.id===id))return;const o=JSON.parse(JSON.stringify(q,(k,v)=>v instanceof F?String(v):v));o.id=id;S.mistakes.push({id,c,q:o});S.mistakes=S.mistakes.slice(-80);save();}
+
+/* ---------- الاختبارات ---------- */
+VIEWS.quiz=function(app){const C=CH[R.c];const mode=R.mode;let qs=[],title='';
+ if(mode==='lesson'){const l=C.lessons[R.l];title='اختبار الدرس '+l.id;qs=shuffle(shuffle(l.quiz||[]).slice(0,4).concat(genFrom(l,4)));}
+ else if(mode==='test'){title='اختبار الفصل '+C.n;qs=shuffle(shuffle(C.test).slice(0,10).concat(chGen(C.n,4)));}
+ else if(mode==='pre'){title='الاختبار القبلي';qs=shuffle(C.pre).slice(0,10);}
+ else if(mode==='mist'){title='دفتر أخطائي';qs=S.mistakes.filter(m=>m.c===C.n).map(m=>m.q);}
+ else if(mode==='prac'){const l=C.lessons[R.l];title='تدرّب: '+l.title;}
+ topbar(title);
+ if(mode==='prac'){const l=C.lessons[R.l];let n=0,ok=0;const nextP=()=>{const q=genFrom(l,1)[0]||pick(l.quiz);n++;
+   app.innerHTML=`<div class="qhead"><b>سؤال ${n}</b><span style="flex:1"></span><b style="color:var(--pos)">✔ ${ok}</b></div><div class="card"><div id="qc"></div><div class="nav" style="justify-content:center" id="nv" hidden><button class="btn" id="nx">سؤال جديد ←</button></div></div><div class="note">الأسئلة هنا تُولَّد تلقائياً بأرقام جديدة كل مرة، فتدرّب كما تشاء!</div>`;
+   renderQ($('#qc'),q,g=>{if(g){ok++;addXP(4);}else addMist2(q,C.n);$('#nv').hidden=false;$('#nx').focus();});$('#nx').onclick=nextP;};nextP();return;}
+ if(!qs.length){app.innerHTML='<div class="card empty">لا توجد أسئلة.</div>';return;}
+ let i=0,score=0;
+ const show=()=>{const q=qs[i];
+  app.innerHTML=`<div class="qhead"><b>${i+1}/${qs.length}</b><div class="bar dk"><i style="width:${Math.round(i/qs.length*100)}%;background:${C.c}"></i></div><b style="color:var(--pos)">✔ ${score}</b></div>
+  <div class="card"><div id="qc"></div><div class="nav" style="justify-content:center" id="nv" hidden><button class="btn" id="nx">${i<qs.length-1?'التالي ←':'النتيجة 🏁'}</button></div></div>`;
+  renderQ($('#qc'),q,ok=>{if(ok){score++;addXP(mode==='mist'?5:10);if(mode==='mist'){S.mistakes=S.mistakes.filter(m=>m.q!==q&&m.id!==q.id);save();}}else if(mode!=='mist')addMist2(q,C.n);$('#nv').hidden=false;setTimeout(()=>{const b=$('#nx');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'});},50);});
+  $('#nx').onclick=()=>{i++;i<qs.length?show():end();};};
+ const end=()=>{const r=score/qs.length,st=r>=.9?3:r>=.7?2:r>=.5?1:0;let key=mode==='lesson'?'L'+C.lessons[R.l].id:mode==='test'?'T'+C.n:null;
+  let msg='';if(key){const old=S.stars[key]||0;if(st>old){S.stars[key]=st;save();if(old===0&&st)addXP(30);msg=old?'حسّنت نتيجتك! 🎉':'';}}
+  if(st===3)[523,659,784,1047,1319].forEach((f,k)=>tone(f,k*.1,.25,'triangle'));
+  app.innerHTML=`<div class="card result" style="margin-top:16px"><h2>${st===3?'أداء مذهل! 🏆':st===2?'عمل رائع! 💪':st===1?'جيد، واصل! 👍':'لا تستسلم، حاول مرة أخرى 🔁'}</h2><div class="big">${score} / ${qs.length}</div>${key?starsHTML(st):''}<p>${msg}</p>
+  ${mode==='pre'?`<div class="note">${r>=.7?'أنت جاهز لهذا الفصل! ابدأ الدروس.':'راجع الأسئلة التي أخطأت فيها؛ أُضيفت إلى دفتر أخطائي.'}</div>`:''}
+  <div class="nav" style="justify-content:center;flex-wrap:wrap"><button class="btn gold" id="again">أعد المحاولة ⟲</button>${mode==='lesson'&&R.l<C.lessons.length-1?`<button class="btn" id="nextl">الدرس التالي ←</button>`:''}<button class="btn ghost" id="toch">الفصل</button></div></div>`;
+  $('#again').onclick=()=>render();$('#toch').onclick=()=>go({v:'chapter',c:C.n});if($('#nextl'))$('#nextl').onclick=()=>go({v:'lesson',c:C.n,l:R.l+1,s:0});};
+ show();};
+</script>
+
+<script>
+/* ---------- مساعدات بناء الأسئلة ---------- */
+const AS=v=>v instanceof F?String(v):String(v);
+/* سؤال حساب عبارة: النص، العبارة، المتغيرات */
+function QE(src,txt,env,why){const v=EV(src,env);const envH=env?' ، '+Object.entries(env).map(([k,x])=>`<i>${k}</i> = ${String(x).replace('-','−')}`).join(' ، '):'';
+ const q={type:'num',q:txt||'جد الناتج:',m:`<span class="m">${eH(ex(src))}${envH}</span>`,a:AS(v),why};if(/\d\.\d/.test(src)&&v instanceof F)q.ah=`<span class="m">${String(+v.v.toFixed(6)).replace('-','−')}</span>`;return q;}
+function QN(txt,m,a,why,o){return Object.assign({type:'num',q:txt,m,a:AS(a),why},o||{});}
+function QM(txt,choices,a,why,m){return{type:'mc',q:txt,choices,a,why,m};}
+function QC(xs,ys,why){const x=EV(xs),y=EV(ys);const xv=x instanceof F?x.v:x,yv=y instanceof F?y.v:y;return{type:'cmp',x:eH(ex(xs)),y:eH(ex(ys)),g:Math.abs(xv-yv)<1e-12?'=':xv>yv?'>':'<',why};}
+function QCv(xh,yh,xv,yv,why){return{type:'cmp',x:xh,y:yh,g:Math.abs(xv-yv)<1e-12?'=':xv>yv?'>':'<',why};}
+function QO(list,dir,why){return{type:'order',dir,items:list.map(([h,v])=>({h,v})),why};}
+/* معادلة: نص المعادلة ، المتغير ، الجواب */
+function QEq(eq,a,why){return{type:'num',q:'حلّ المعادلة:',m:ME(eq),a:AS(a),why,pre:`<i>${(eq.match(/[A-Z]/)||['X'])[0]}</i> =`};}
+/* يبني خيارات متعددة من جواب ومشتّتات */
+function mcN(txt,m,ans,dist,why){const set=[];const add=x=>{const h=typeof x==='string'?x:fH(x);if(!set.includes(h))set.push(h);};add(ans);dist.forEach(add);const ch=set.slice(0,4);return{type:'mc',q:txt,m,choices:ch,a:0,why};}
+const sgn=n=>n<0?`(${MI}${-n})`:String(n);  /* عدد داخل عبارة: السالب بين قوسين */
+const sv=n=>n<0?`(-${-n})`:String(n);        /* للمحلّل */
+</script>
+
+<script>
+/* ================= الفصل الأول: الأعداد الصحيحة ================= */
+const BOX='<span style="display:inline-block;width:1.6em;height:1.3em;border:2px solid #5B5BF0;border-radius:5px;vertical-align:middle"></span>';
+const MS=s=>`<span class="m">${s.replace(/-/g,'−').replace(/\*/g,'×').replace(/\//g,'÷').replace(/\?/g,BOX)}</span>`;
+const PW=(b,e)=>`<span class="m">${b}<sup>${e}</sup></span>`;
+const PWQ=(v,b)=>`<span class="m">${v} = ${b}<sup>?</sup></span>`;
+const L1=[];
+/* ---- 1-1 ---- */
+L1.push({id:'1-1',title:'الحساب الذهني والقوى والصورة العلمية',en:'Mental Math, Powers and Scientific Notation',page:8,
+ story:'أنتجت حافظة تفقيس (18) فرخاً، وأنتجت الثانية (12) فرخاً في المرحلة الأولى و(9) أفراخ في الثانية. كم فرخاً أنتجت الحافظتان؟',
+ idea:['استعمال خصائص العمليات للحساب الذهني','حساب قوة عدد وكتابة الأعداد باستعمال القوى','الصورة العلمية للعدد'],vocab:['الإبدال','التجميع','التوزيع','الأُس','الأساس','الصورة العلمية'],
+ screens:[
+ {k:'learn',h:'خصائص العمليات تجعل الحساب الذهني سهلاً',b:`<div class="def"><b>الإبدال:</b> ${ME('9+11=11+9')} و ${ME('3*12=12*3')}<br><b>التجميع:</b> ${ME('(37+44)+6=37+(44+6)')}<br><b>التوزيع:</b> ${ME('6*(20+4)=(6*20)+(6*4)')}</div><div class="note">الفكرة: أعد ترتيب الأعداد أو جمّعها لتحصل على أعداد «مدوّرة» مثل 10 و50 و100، ثم احسب بسهولة.</div>`},
+ {k:'ex',h:'عدد الأفراخ الكلي (مثال 1)',p:`اكتب الجملة العددية واحسب ذهنياً: ${ME('18+(12+9)')}`,s:[[ME('18+(12+9)=(18+12)+9'),'خاصية التجميع'],[ME('=30+9'),'اجمع داخل الأقواس أولاً'],[ME('=39'),'الناتج']],a:'أنتجت الحافظتان 39 فرخاً.'},
+ {k:'ex',h:'عصائر (مثال 3)',p:'اشترى يوسف (6) صناديق عصير، في كل صندوق (24) علبة. كم علبة اشترى؟',s:[[ME('6*24=6*(20+4)'),'اكتب 24 على شكل 20 + 4'],[ME('=(6*20)+(6*4)'),'خاصية التوزيع'],[ME('=120+24'),'اضرب داخل الأقواس'],[ME('=144'),'اجمع']],a:'اشترى يوسف 144 علبة.'},
+ {k:'w',h:'آلة التوزيع',w:'distrib',b:'غيّر العددين وشاهد كيف يتحوّل الضرب الصعب إلى ضربين سهلين.'},
+ {k:'chk',q:QE('8*107','احسب ذهنياً مستعملاً خاصية التوزيع:',null,`${ME('8*(100+7)=800+56=856')}`)},
+ {k:'learn',h:'القوى: الأساس والأُس',b:`<div class="def">${ME('2*2*2*2*2=2^5=32')}<br>العدد <b>2</b> هو <b>الأساس</b>، والعدد <b>5</b> هو <b>الأُس</b>: عدد مرات تكرار الأساس في الضرب.</div><div class="note">⭐ كل عدد بأُس 1 يساوي نفسه: ${ME('8^1=8')}<br>⭐ كل عدد بأُس صفر يساوي 1 (عدا الصفر): ${ME('9^0=1')}</div>`},
+ {k:'w',h:'مختبر القوى',w:'power',b:'حرّك الأساس والأُس وشاهد كيف تكبر القوى بسرعة مذهلة!'},
+ {k:'ex',h:'اكتب باستعمال القوى (مثال 5)',p:`اكتب ${MS('81')} و ${MS('1000')} باستعمال القوى`,s:[[ME('81=3*3*3*3'),'اكتب 81 بدلالة العدد 3'],[ME('=3^4'),'الأساس 3 يتكرر 4 مرات'],[ME('1000=10*10*10=10^3'),'الأساس 10 يتكرر 3 مرات']]},
+ {k:'chk',q:QE('12^3','احسب:')},
+ {k:'learn',h:'الصورة العلمية',b:`<div class="def">نكتب الأعداد الكبيرة على شكل عدد مضروب في قوة للعدد 10:<br>${ME('70000=7*10^4')}<br>أُس العدد 10 يدل على <b>عدد الأصفار</b>.</div>`},
+ {k:'w',h:'منزلق الأصفار',w:'sci',b:'حرّك أُس العشرة وشاهد الأصفار تُضاف إلى العدد.'},
+ {k:'ex',h:'فضاء (مثال 7)',p:'تبلغ المسافة بين الأرض والشمس (150) مليون كيلومتر تقريباً. اكتبها بالصورة العلمية.',s:[[ME('150000000=15*10000000'),''],[ME('=15*10^7'),'عدد الأصفار 7']],a:'المسافة = 15 × 10⁷ km'},
+ {k:'chk',q:QM('العدد 5100000000 بالصورة العلمية هو:',[ME('51*10^8'),ME('51*10^9'),ME('51*10^7'),ME('5*10^8')],0,'51 ثم 8 أصفار، إذن 51 × 10⁸')}
+ ],
+ quiz:[QE('12+41','احسب ذهنياً:'),QE('(21+33)+9','احسب ذهنياً:'),QE('(10*14)*3','احسب ذهنياً:'),QE('6*24','احسب ذهنياً:'),QE('7^2','احسب:'),QE('4^0','احسب:',null,'كل عدد بأُس صفر يساوي 1'),QE('10^6','احسب:'),QE('16^1','احسب:'),
+  QN('اكتب باستعمال القوى: ما الأُس؟',PWQ(81,3),4),QN('اكتب باستعمال القوى: ما الأُس؟',PWQ(128,2),7),QN('اكتب باستعمال القوى: ما الأُس؟',PWQ('100 000',10),5),
+  QE('24*10^6','اكتب بالصورة الرقمية:'),QE('13*10^3','اكتب بالصورة الرقمية:'),QN('اكتب بالصورة العلمية: ما الأُس؟',`<span class="m">1350000 = 135 × 10<sup>?</sup></span>`,4),
+  QN('سمك: اشترى بلال (6) علب سردين، في كل علبة (48) سمكة. كم سمكة اشترى؟',ME('6*48'),288,ME('6*(50-2)=300-12=288')),
+  QE('3*10^8','ضوء: سرعة الضوء نحو 3 × 10⁸ m/sec. اكتبها بالصورة الرقمية:'),
+  QC('5^3','5^2'),QC('4^3','2^6',null),QC('2^3','3^3'),
+  QM('أصحح الخطأ: كتبت هيفاء: 6 × (10 + 3) = (6 + 10) × (6 + 3) = 144. الصحيح:',[ME('6*10+6*3=78'),ME('16*9=144'),ME('6*10+3=63'),ME('6+10+3=19')],0,'التوزيع: نضرب 6 في كل حد داخل القوس ثم نجمع.')],
+ gen:[
+  ()=>{const a=ri(3,9),t=ri(2,9)*10,o=ri(1,9),b=t+o;return QE(`${a}*${b}`,'احسب ذهنياً (استعمل التوزيع):',null,ME(`${a}*(${t}+${o})=${a*t}+${a*o}=${a*b}`));},
+  ()=>{const b=ri(11,49),c=10*Math.ceil((b+1)/10)-b+10*ri(0,2),a=ri(12,89);return QE(`${a}+(${b}+${c})`,'احسب ذهنياً (استعمل التجميع):');},
+  ()=>{const b=ri(2,12),e=b<=3?ri(0,6):b<=5?ri(0,4):ri(0,3);return QE(`${b}^${e}`,'احسب:',null,e===0?'كل عدد بأُس صفر يساوي 1':e===1?'كل عدد بأُس 1 يساوي نفسه':ME(Array(e).fill(b).join('*')+'='+b**e));},
+  ()=>{const b=pick([2,3,4,5,6,7,10]),e=b===2?ri(3,8):b===10?ri(2,7):ri(2,4);return QN('اكتب العدد باستعمال القوى: ما الأُس؟',PWQ(b**e,b),e,`${b} يتكرر ${e} مرات`);},
+  ()=>{const m=ri(2,99),k=ri(2,7);return QE(`${m}*10^${k}`,'اكتب بالصورة الرقمية:',null,`أضف ${k} أصفار إلى ${m}`);},
+  ()=>{const m=pick([ri(11,99),ri(2,9)]),k=ri(3,8);return QN('اكتب بالصورة العلمية: ما الأُس؟',`<span class="m">${m*10**k} = ${m} × 10<sup>?</sup></span>`,k,`عدد الأصفار بعد ${m} هو ${k}`);},
+  ()=>{const a=ri(2,5),b=ri(2,5),e=ri(2,4),f=ri(2,4);return QC(`${a}^${e}`,`${b}^${f}`);}
+ ]});
+/* ---- 1-2 ---- */
+L1.push({id:'1-2',title:'ترتيب العمليات على الأعداد الصحيحة والقيمة المطلقة للعدد',en:'Ordering Operations on Integers and Absolute Value',page:12,
+ story:'في السلة (8) برتقالات، أضافت إليها سعاد حتى أصبح العدد أربعة أمثاله، ثم أخذت أختها (3) برتقالات. كم بقي في السلة؟',
+ idea:['استعمال ترتيب العمليات لإيجاد ناتج جملة عددية','القيمة المطلقة للعدد الصحيح'],vocab:['ترتيب العمليات','القيمة المطلقة'],
+ screens:[
+ {k:'learn',h:'ترتيب العمليات',b:`<div class="def">① الأقواس (وعلامة القيمة المطلقة ${M('abs(-3)')} تُعامل مثل الأقواس)<br>② القوى<br>③ الضرب والقسمة من اليسار إلى اليمين<br>④ الجمع والطرح من اليسار إلى اليمين</div><div class="note">لاحظ: العبارات الرياضية تُقرأ من اليسار إلى اليمين لأنها مكتوبة بالرموز اللاتينية.</div>`},
+ {k:'ex',h:'البرتقال (مثال 1)',p:ME('4*8-3'),s:[[ME('4*8-3=32-3'),'اضرب أولاً'],[ME('=29'),'ثم اطرح']],a:'بقي في السلة 29 برتقالة.'},
+ {k:'w',h:'لعبة: من يُحسب أولاً؟',w:'ooo',b:'اضغط على العملية التي يجب أن تُنفَّذ الآن. إذا اخترت صح ستنهار العبارة خطوة خطوة حتى الناتج!'},
+ {k:'ex',h:'مثال 2 (ii)',p:ME('(5-7)*(6+4)^2-30'),s:[[ME('=(-2)*10^2-30'),'العمليات داخل الأقواس'],[ME('=(-2)*100-30'),'القوى'],[ME('=-200-30'),'الضرب'],[ME('=-230'),'الطرح']]},
+ {k:'chk',q:QE('56/7+3*(-8)-2*13','استعمل ترتيب العمليات:',null,ME('8+(-24)-26=-42'))},
+ {k:'learn',h:'القيمة المطلقة',b:`<div class="def">القيمة المطلقة: <b>المسافة بين العدد والصفر</b> على مستقيم الأعداد، ورمزها ${M('abs(X)')}.</div><p>العدد 4 والعدد ${MS('-4')} يبعدان عن الصفر المسافة نفسها:</p><div class="qmath">${ME('abs(-4)=4')} &nbsp;&nbsp; ${ME('abs(4)=4')}</div><div class="note">القيمة المطلقة لا تكون سالبة أبداً، لأنها مسافة.</div>`},
+ {k:'w',h:'المسافة إلى الصفر',w:'absline'},
+ {k:'ex',h:'مثال 5 (iii)',p:ME('abs(-24)-abs(-3)*abs(-7)+13'),s:[[ME('=24-3*7+13'),'جد القيم المطلقة أولاً'],[ME('=24-21+13'),'اضرب'],[ME('=16'),'اطرح ثم اجمع من اليسار']]},
+ {k:'chk',q:QE('abs(-42)/(-7)+36','جد الناتج:',null,ME('42/(-7)+36=-6+36=30'))}
+ ],
+ quiz:[QE('45-12+32'),QE('5*14-82'),QE('(24-6)*(30-28)^3'),QE('72/9+4*(-5)'),QE('abs(-15)+abs(8)^2'),QE('-3*9+2abs(-18)/6'),QE('abs(-81)/abs(-3)+5*4'),QE('abs(-17)*abs(-6)-5abs(-8)'),QE('abs(-21)*abs(-4)'),QE('(-8)*abs(-16)/(2abs(-2))'),
+  QE('(47-7)*(12-2)^2'),QE('6*12-65+9'),QE('abs(-35)*(-4)+61'),QE('49/7+6*(-9)-5*14'),QE('abs(-64)/abs(-4)+16*(-3)'),QE('-6*7+3abs(-15)/5'),
+  QN('سمك: اصطاد أحمد (24) سمكة صغيرة و(8) كبيرة، واصطاد أخوه نصف عدد الصغيرة و(3) أمثال الكبيرة، وتناولوا (6) صغيرة و(3) كبيرة. ما عدد الأسماك المتبقية؟',ME('24+8+24/2+3*8-6-3'),59),
+  QN('قرطاسية: وزّع مدرّس على (34) طالباً، تسلّم كل طالب (8) كراسات و(6) أقلام و(4) مماحٍ. ما عدد القطع كلها؟',ME('34*(8+6+4)'),612),
+  QN('غزلان: في حديقة (30) غزالاً، زاد عددها إلى الضعف فوُزّعت على أربع حظائر. كم غزالاً في كل حظيرة؟',ME('30*2/4'),15),
+  QN('درجات حرارة: كانت −16، ارتفعت 4 درجات، ثم أصبحت نصف ما كانت، ثم انخفضت 3 درجات. كم أصبحت؟',ME('(-16+4)/2-3'),-9)],
+ gen:[
+  ()=>{const a=ri(-30,40),b=rnz(-9,9),c=rnz(-9,9),d=ri(1,40);return QE(`${sv(a)}+${sv(b)}*${sv(c)}-${d}`);},
+  ()=>{const a=rnz(-12,12),b=ri(2,12),c=rnz(-9,9),d=ri(2,9);return QE(`${sv(a)}*${b}-${sv(c)}*${d}`);},
+  ()=>{const b=ri(2,9),k=rnz(-9,9),a=b*k,c=rnz(-9,9),d=ri(2,9);return QE(`${sv(a)}/${b}+${sv(c)}*${d}`);},
+  ()=>{const a=ri(1,15),b=a+rnz(-6,6),c=ri(2,5),d=ri(1,30);return QE(`(${a}-${b})*${c}^2-${d}`);},
+  ()=>{const a=rnz(-30,30),b=rnz(-9,9);return QE(`abs(${sv(a)})+abs(${sv(b)})^2`);},
+  ()=>{const a=rnz(-15,15),b=rnz(-9,9),c=ri(2,6),d=rnz(-12,12);return QE(`abs(${sv(a)})*abs(${sv(b)})-${c}abs(${sv(d)})`);},
+  ()=>{const b=ri(2,9),k=ri(2,9),c=ri(2,12),d=ri(2,9);return QE(`(${b*k}/${b})^2+(${c*d}/${d})-(${c}*${d})`);},
+  ()=>{const v=rnz(-40,40);return QE(`abs(${sv(v)})`,'جد القيمة المطلقة:',null,'القيمة المطلقة مسافة، فهي دائماً موجبة أو صفر.');}
+ ]});
+/* ---- 1-3 ---- */
+const PHR=[['أكثر من {v} بـ {n}','{v}+{n}',['{n}-{v}','{v}-{n}','{n}{v}']],['أقل من {v} بـ {n}','{v}-{n}',['{n}-{v}','{v}+{n}','{v}/{n}']],['{n} أمثال {v}','{n}{v}',['{v}+{n}','{v}^{n}','{v}/{n}']],['{v} مقسوم على {n}','{v}/{n}',['{n}/{v}','{n}{v}','{v}-{n}']],['{v} أُس {n}','{v}^{n}',['{n}{v}','{n}^{v}','{v}+{n}']]];
+L1.push({id:'1-3',title:'العبارات الجبرية',en:'Algebraic Statements',page:16,
+ story:'في السلة عدد من التفاح، أخذت منها زهراء (3) تفاحات، ثم أضافت أمها تفاحاً حتى تضاعف العدد (3) مرات. كيف نعبّر عن عدد التفاح؟',
+ idea:['كتابة العبارات الجبرية','إيجاد قيمة عبارة جبرية بالتعويض'],vocab:['المتغير','العبارة الجبرية','التعويض'],
+ screens:[
+ {k:'learn',h:'المتغير والعبارة الجبرية',b:`<div class="def"><b>المتغير:</b> رمز (حرف) يمثّل عدداً، مثل ${M('X')}.<br><b>العبارة الجبرية:</b> متغيرات وأعداد تربطها عمليات، مثل ${M('3(X-3)')}.</div>
+  <div class="note">مفاتيح الترجمة: «أكثر من» ← جمع · «أقل من» ← طرح · «أمثال» ← ضرب · «مقسوم على» ← قسمة · «أُس» ← قوة</div>`},
+ {k:'ex',h:'التفاح (مثال 1)',p:'مثّل عدد التفاح في السلة بالمتغير X.',s:[[ME('X-3'),'بعد أن أخذت زهراء 3 تفاحات'],[ME('3(X-3)'),'بعد أن تضاعف العدد 3 مرات']]},
+ {k:'chk',q:QM('العبارة الجبرية: «أقل من Y بثلاثة عشر» هي:',[M('Y-13'),M('13-Y'),M('Y+13'),M('13Y')],0,'«أقل من Y» تعني نطرح من Y.')},
+ {k:'chk',q:QM('العبارة الجبرية: «4 أمثال (F + 6) أُس 3» هي:',[M('4(F+6)^3'),M('(4F+6)^3'),M('4+(F+6)^3'),M('4(F+6)*3')],0)},
+ {k:'learn',h:'التعويض في العبارات الجبرية',b:`<div class="def">إيجاد قيمة العبارة: نستبدل المتغير بالعدد المعطى، ثم نستعمل ترتيب العمليات.</div>`},
+ {k:'w',h:'آلة التعويض',w:'subst',b:'غيّر قيمة المتغير وراقب خطوات التعويض والناتج.'},
+ {k:'ex',h:'مثال 4 (ii)',p:`${M('6(Y+3)-52')} ، ${ME('Y=-4')}`,s:[[ME('6(-4+3)-52'),'عوّض عن Y بالعدد −4'],[ME('=6*(-1)-52'),'داخل القوس أولاً'],[ME('=-6-52=-58'),'اضرب ثم اطرح']]},
+ {k:'ex',h:'صورة خريطة العراق (مثال 6)',p:'ورقة مستطيلة طولها يزيد على عرضها 11cm. اكتب عبارة لمساحتها وجدها عندما يكون العرض 39cm.',s:[[ME('D(D+11)'),'العرض D والطول D + 11'],[ME('39*(39+11)'),'عوّض D = 39'],[ME('=39*50=1950'),'المساحة 1950 cm²']]},
+ {k:'chk',q:QE('4X-6^2+3','جد قيمة العبارة:',{X:12})}
+ ],
+ quiz:[QM('«أكثر من N بثمانية عشر»:',[M('N+18'),M('18-N'),M('18N'),M('N-18')],0),QM('«ثلاثة أمثال (X−2) أُس 4»:',[M('3(X-2)^4'),M('(3X-2)^4'),M('3+(X-2)^4'),M('(X-2)^3*4')],0),QM('«(K−3) مقسوم على 8»:',[M('(K-3)/8'),M('8/(K-3)'),M('K-3/8'),M('8(K-3)')],0),
+  QE('3(Y+8)-67','جد قيمة العبارة:',{Y:-4}),QE('2(Z-5)-3*9^2','جد قيمة العبارة:',{Z:-30}),QE('2^3(64/D)-3(72+D)','جد قيمة العبارة:',{D:8}),QE('abs(-15)+V^2-35','جد قيمة العبارة:',{V:6}),QE('4Y/16-abs(-48)/(2Y)','جد قيمة العبارة:',{Y:-8}),
+  QE('4(Y-7)-100','جد قيمة العبارة:',{Y:-10}),QE('(56/D)-4^2(1-D)','جد قيمة العبارة:',{D:7}),QE('6V/18-abs(-36)/(2V)','جد قيمة العبارة:',{V:-6}),
+  QN('طيور: تضاعف عدد الطيور لأربعة أمثال ما كان عليه، فوُضع (20) طيراً في قفص ووُزّع الباقي على (6) أقفاص. كم طيراً في كل قفص إذا كان العدد قبل الزيادة (32)؟',`<span class="m">(4X − 20) ÷ 6 ، <i>X</i> = 32</span>`,18),
+  QN('حمام: يملك عدنان ثلاثة أمثال ما يملكه تحسين، ويملك فؤاد مثلَي ما يملكه عدنان وتحسين. كم يملك فؤاد إذا كان تحسين يملك (14)؟',`<span class="m">2(3X + X) ، <i>X</i> = 14</span>`,112),
+  QN('غذاء: كوب خضار 12g، ثمرة فاكهة 17g، كوب حليب 14g كربوهيدرات. جد الكمية في N كوب خضار و3 ثمرات و N كوب حليب عندما N = 4:',`<span class="m">12N + 3×17 + 14N ، <i>N</i> = 4</span>`,155)],
+ gen:[
+  ()=>{const v=pick(['X','Y','M','K','N']),n=ri(2,20),[t,ok,ds]=pick(PHR);const f=s=>M(s.replace(/{v}/g,v).replace(/{n}/g,n));return mcN(`اكتب عبارة جبرية تمثّل: «${t.replace(/{v}/g,v).replace(/{n}/g,n)}»`,null,f(ok),ds.map(f));},
+  ()=>{const a=ri(2,9),b=ri(2,6),x=rnz(-10,20);return QE(`${a}X-${b}^2`,'جد قيمة العبارة:',{X:x});},
+  ()=>{const a=ri(2,9),b=rnz(-9,9),c=ri(1,60),y=rnz(-12,12);return QE(`${a}(Y+${sv(b)})-${c}`,'جد قيمة العبارة:',{Y:y});},
+  ()=>{const v=rnz(-9,9),c=ri(1,90);return QE(`abs(${sv(rnz(-30,30))})+V^2-${c}`,'جد قيمة العبارة:',{V:v});},
+  ()=>{const d=pick([2,4,7,8]),k=ri(2,9);return QE(`(${d*k}/D)-${ri(2,5)}^2(1-D)`,'جد قيمة العبارة:',{D:d});},
+  ()=>{const y=pick([-12,-8,-4,4,8,12]),m=ri(1,4);return QE(`4Y/16-abs(${sv(2*y*m)})/(2Y)`,'جد قيمة العبارة:',{Y:y});}
+ ]});
+/* ---- 1-4 ---- */
+L1.push({id:'1-4',title:'حل المعادلات ذات الخطوة الواحدة',en:'Solving Equations with One Step',page:20,
+ story:'لدى أحد الرعاة (128) ماعزاً ذكوراً وإناثاً. إذا كان عدد الذكور (25)، فكم عدد الإناث؟',
+ idea:['حل معادلات الجمع والطرح','حل معادلات الضرب والقسمة'],vocab:['معادلة الجمع','معادلة الطرح','معادلة الضرب','معادلة القسمة'],
+ screens:[
+ {k:'learn',h:'المعادلة ميزان متّزن',b:`<div class="def">المعادلة عبارة فيها <b>مساواة</b>. حلّها يعني إيجاد قيمة المجهول.<br>نستعمل <b>العملية العكسية</b>: الطرح يعكس الجمع، والقسمة تعكس الضرب.</div><div class="note">ما تفعله في طرف افعله في الطرف الآخر ليبقى الميزان متّزناً ⚖️</div>`},
+ {k:'w',h:'الميزان الذكي',w:'balance',b:'اختر العملية الصحيحة التي تجعل المجهول وحيداً في طرف.'},
+ {k:'ex',h:'الماعز (مثال 1)',p:'افرض عدد الإناث X',s:[[ME('X+25=128'),'اكتب المعادلة'],[ME('X=128-25'),'العلاقة بين الجمع والطرح'],[ME('X=103'),'عدد الإناث']]},
+ {k:'ex',h:'مثال 2 (ii)',p:ME('45-Z=9'),s:[[ME('45-9=Z'),'العلاقة بين الجمع والطرح'],[ME('Z=36'),'']]},
+ {k:'learn',h:'معادلات الضرب والقسمة',b:`<div class="def">${ME('4*K=160')} ← ${ME('K=160/4=40')}<br>${ME('X/7=12')} ← ${ME('X=7*12=84')}</div>`},
+ {k:'ex',h:'مثال 5 (ii)',p:ME('42/Y=-6'),s:[[ME('-6*Y=42'),'العلاقة بين الضرب والقسمة'],[ME('Y=42/(-6)'),''],[ME('Y=-7'),'']]},
+ {k:'chk',q:QEq('12N=-84',-7)},{k:'chk',q:QEq('X/abs(-4)=136',544)}
+ ],
+ quiz:[QEq('X+4=56',52),QEq('Y-13=36',49),QEq('77-Z=13',64),QEq('61+X=19',-42),QEq('X+24=15',-9),QEq('Y-78=23',101),QEq('X+22=abs(-42)',20),QEq('18-Y=abs(-18)',0),QEq('8Y=64',8),QEq('X/7=-16',-112),QEq('abs(-3)M=39',13),QEq('33/Y=abs(-11)',3),
+  QEq('88-Z=50',38),QEq('M-44=-36',8),QEq('-121/Y=abs(-11)',-11),QEq('S/13=-13',-169),QEq('X/abs(-7)=205',1435),
+  QN('فضاء: الفرق بين درجتي حرارة جهتي القمر 295 درجة. إذا كانت الجهة المقابلة للشمس 107°C، فكم درجة الجهة الأخرى؟',ME('107-X=295'),-188,'107 − 295 = −188',{pre:'<i>X</i> ='}),
+  QN('ذهب: اشترت سرى سواراً بسعر 450000 دينار ووزنه 10g. ما سعر الغرام؟',ME('10X=450000'),45000,'',{pre:'<i>X</i> =',unit:'دينار'}),
+  QN('تسلق: صعد متسلق إلى ارتفاع L، ثم نزل 30 متراً فأصبح على ارتفاع 180 متراً. جد L.',ME('L-30=180'),210,'',{pre:'<i>L</i> =',unit:'m'}),
+  QN('غوص: القاع المرجاني على عمق 180m، نزل غواص 75m. كم متراً بقي لينزل؟',ME('75+X=180'),105,'',{pre:'<i>X</i> =',unit:'m'}),
+  QEq('2^5/N=4',8)],
+ gen:[
+  ()=>{const x=ri(-60,120),a=ri(2,90);return QEq(`X+${a}=${x+a}`,x);},
+  ()=>{const y=ri(-50,120),a=ri(2,80);return QEq(`Y-${a}=${y-a}`,y);},
+  ()=>{const z=ri(-40,90),a=ri(20,120);return QEq(`${a}-Z=${a-z}`,z);},
+  ()=>{const k=rnz(-12,12),a=pick([2,3,4,5,6,7,8,9,11,12,-3,-4,-6]);return QEq(`${a<0?'('+a+')':a}M=${a*k}`.replace('(-','(-'),k);},
+  ()=>{const q=rnz(-15,15),a=ri(2,12);return QEq(`X/${a}=${q}`,q*a);},
+  ()=>{const y=rnz(-12,12),q=rnz(-9,9);return QEq(`${y*q}/Y=${q}`,y);},
+  ()=>{const a=rnz(-9,9),k=ri(2,20);return QEq(`abs(${sv(a)})*M=${Math.abs(a)*k}`,k);}
+ ]});
+/* ---- 1-5 ---- */
+L1.push({id:'1-5',title:'الجذر التربيعي والجذر التكعيبي',en:'Square Root and Cubic Root',page:24,
+ story:'رسم رسّام لوحة لحديقة مربعة مساحتها (1296 cm²). كم يبلغ طول الحديقة في اللوحة؟',
+ idea:['إيجاد الجذر التربيعي للعدد الصحيح الموجب وتطبيقاته','إيجاد الجذر التكعيبي للعدد الصحيح'],vocab:['الجذر التربيعي','نظرية فيثاغورس','الجذر التكعيبي'],
+ screens:[
+ {k:'learn',h:'خطوات إيجاد الجذر التربيعي',b:`<div class="def">① حلّل العدد إلى عوامله الأولية.<br>② خذ عاملاً واحداً من كل <b>زوج</b> من العوامل المتساوية.<br>③ اضرب العوامل المختارة.</div>`},
+ {k:'w',h:'شجرة العوامل',w:'factor',b:'اختر عدداً وشاهد تحليله؛ العوامل المتشابهة تتجمّع أزواجاً (للتربيعي) أو ثلاثيات (للتكعيبي).'},
+ {k:'ex',h:'طول الحديقة (مثال 1)',p:ME('L^2=1296'),s:[[ME('1296=2*2*2*2*3*3*3*3'),'حلّل إلى العوامل الأولية'],[ME('=2^4*3^4'),''],[ME('sqrt(1296)=2^2*3^2'),'خذ عاملاً من كل زوج'],[ME('=4*9=36'),'طول الحديقة 36 cm']]},
+ {k:'learn',h:'نظرية فيثاغورس',b:`<div class="def">في المثلث القائم الزاوية: مربع الوتر = مجموع مربعي الضلعين القائمين.<br>${ME('L^2=a^2+b^2')}</div>`},
+ {k:'w',h:'مربعات فيثاغورس',w:'pyth',b:'غيّر طولي الضلعين القائمين، وابحث عن الأطوال التي يكون فيها الوتر عدداً صحيحاً!'},
+ {k:'ex',h:'مثال 2',p:'مثلث قائم الزاوية ضلعاه القائمان 5cm و12cm. جد الوتر.',s:[[ME('L^2=5^2+12^2'),''],[ME('=25+144=169'),''],[ME('L=sqrt(169)=13'),'الوتر 13 cm']]},
+ {k:'learn',h:'الجذر التكعيبي',b:`<div class="def">نأخذ عاملاً واحداً من كل <b>ثلاثة</b> عوامل متساوية: ${ME('cbrt(125)=5')} لأن ${ME('5*5*5=125')}</div><div class="note">للعدد السالب جذر تكعيبي سالب: ${ME('cbrt(-8)=-2')} لأن ${ME('(-2)*(-2)*(-2)=-8')}</div>`},
+ {k:'ex',h:'مثال 5 (ii)',p:`${M('6^2(N/sqrt(25))-3(N+cbrt(125))')} ، N = 30`,s:[[ME('36(30/5)-3(30+5)'),'عوّض وجد الجذور'],[ME('=(36*6)-(3*35)'),''],[ME('=216-105=111'),'']]},
+ {k:'chk',q:QE('cbrt(-216)','جد:')},
+ {k:'chk',q:QN('مثلث ABC قائم الزاوية في B، فيه AB = 12cm و BC = 9cm. ما طول الوتر AC؟',ME('AC^2=12^2+9^2'),15,ME('144+81=225')+' و '+ME('sqrt(225)=15'),{unit:'cm'})}
+ ],
+ quiz:[QE('sqrt(49)','جد:'),QE('sqrt(81)','جد:'),QE('cbrt(1000)','جد:'),QE('cbrt(512)','جد:'),QE('cbrt(-27)','جد:'),QE('sqrt(729)','جد:'),QE('cbrt(-125)','جد:'),QE('cbrt(-729)','جد:'),
+  QE('2X-sqrt(25)+9','جد قيمة العبارة:',{X:20}),QE('3(Y/cbrt(27))-24','جد قيمة العبارة:',{Y:36}),QE('72+sqrt(16)M-31','جد قيمة العبارة:',{M:-4}),QE('8cbrt(125)/(2sqrt(4))-K','جد قيمة العبارة:',{K:15}),QE('3X-sqrt(49)+24','جد قيمة العبارة:',{X:10}),QE('7cbrt(1000)/(2sqrt(25))-Y','جد قيمة العبارة:',{Y:7}),
+  QN('هندسة: شُيّدت دار على أرض مربعة مساحتها 1600 m². جد محيط الأرض.',ME('4*sqrt(1600)'),160,'',{unit:'m'}),
+  QN('مثلث قائم في B فيه AB = 4m و BC = 3m. ما طول الوتر AC؟',ME('AC^2=4^2+3^2'),5,'',{unit:'m'}),
+  QN('بلاط: مساحة البلاطة المربعة 400 cm²، وطول الغرفة يحتاج 25 بلاطة. كم طول الغرفة؟',ME('25*sqrt(400)'),500,'',{unit:'cm'}),
+  QN('رياضة: منطقة هبوط مربعة مساحتها 81 m². كم طول ضلعها؟',ME('sqrt(81)'),9,'',{unit:'m'}),
+  QN('حديقة: ثيّل مربع مساحته 64 m² وحوله ممر عرضه 1m. ما مساحة الحديقة كلها؟',ME('(sqrt(64)+2)^2'),100,'ضلع الثيّل 8، والممر يضيف 1 من كل جهة: 10 × 10',{unit:'m²'})],
+ gen:[
+  ()=>{const r=ri(4,30);return QE(`sqrt(${r*r})`,'جد الجذر التربيعي:',null,ME(`${r}*${r}=${r*r}`));},
+  ()=>{const r=rnz(-12,12);return QE(`cbrt(${sv(r**3)})`,'جد الجذر التكعيبي:',null,ME(`${sv(r)}*${sv(r)}*${sv(r)}=${r**3}`));},
+  ()=>{const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[12,16,20],[20,21,29]]);const k=pick([1,1,2,3]);return QN(`مثلث قائم الزاوية ضلعاه القائمان ${a*k} و ${b*k}. جد طول الوتر.`,ME(`L^2=${a*k}^2+${b*k}^2`),c*k,ME(`${(a*k)**2}+${(b*k)**2}=${(c*k)**2}`));},
+  ()=>{const s=ri(5,40);return QN(`أرض مربعة الشكل مساحتها ${s*s} m². جد طول ضلعها.`,ME(`sqrt(${s*s})`),s,'',{unit:'m'});},
+  ()=>{const r=ri(2,9),x=ri(2,20),c=ri(1,30);return QE(`${ri(2,5)}X-sqrt(${r*r})+${c}`,'جد قيمة العبارة:',{X:x});},
+  ()=>{const c=pick([1,8,27,64,125]);const y=Math.cbrt(c)*ri(2,12);return QE(`3(Y/cbrt(${c}))-${ri(5,40)}`,'جد قيمة العبارة:',{Y:y});}
+ ]});
+/* ---- 1-6 ---- */
+L1.push({id:'1-6',title:'خطة حل المسألة (التخمين والتحقق)',en:'Solving Problem Plan (Guess and Check)',page:28,
+ story:'حُدّدت منطقة مربعة الشكل للتنقيب عن النفط مساحتها (144) كيلومتراً مربعاً. ما طول منطقة التنقيب؟',
+ idea:['استعمال التخمين والتحقق في حل المسألة'],vocab:['افهم','خطّط','حُلّ','تحقّق'],
+ screens:[
+ {k:'learn',h:'أربع خطوات لحل أي مسألة',b:`<div class="def">🔍 <b>افهم:</b> ما المعطيات؟ ما المطلوب؟<br>🗺️ <b>خطّط:</b> كيف سأحلّها؟ هنا: خمّن ثم تحقق وعدّل التخمين.<br>✏️ <b>حُلّ:</b> نفّذ الخطة.<br>✅ <b>تحقّق:</b> هل الجواب معقول؟</div>`},
+ {k:'ex',h:'منطقة التنقيب',p:'مساحة المنطقة المربعة 144 km². ما طولها؟',s:[[`${ME('10^2=100')}`,'أصغر من 144'],[`${ME('11^2=121')}`,'أصغر من 144'],[`${ME('12^2=144')}`,'صحيح ✔'],[ME('sqrt(144)=12'),'تحقق: المساحة = مربع الطول']],a:'طول منطقة التنقيب 12 km'},
+ {k:'w',h:'لعبة التخمين',w:'guess',b:'خمّن طول ضلع المربع. ستخبرك اللعبة إن كان تخمينك أصغر أو أكبر!'},
+ {k:'chk',q:QM('غوص: نزل غواص إلى عمق 40m، ونزل ثانٍ إلى ضعف عمق الأول، ونزل ثالث إلى ضعف عمق الثاني. على أي عمق يقف الثالث؟',['160 m تحت سطح البحر','80 m تحت سطح البحر','120 m تحت سطح البحر','160 m فوق سطح البحر'],0,ME('40*2*2=160'))},
+ {k:'chk',q:QN('نصب الحرية: لافتة مستطيلة طولها 50m ومساحتها 200 m². ما عرضها؟',ME('50*X=200'),4,'',{unit:'m',pre:'<i>X</i> ='})}
+ ],
+ quiz:[QN('صحة: يقيس الطبيب نبضات القلب لمدة 10 ثوانٍ ويضربها في 6. إذا كانت نبضات قلب غازي 120 في الدقيقة، فكم مرة نبض في 10 ثوانٍ؟',ME('6X=120'),20,'',{pre:'<i>X</i> ='}),
+  QN('حلي الشعر: لدى دينا 27 قطعة، ولدى أختها عدد يساوي الجذر التكعيبي لعدد قطع دينا. كم لدى أختها؟',ME('cbrt(27)'),3),
+  QN('مجموع عددين 15 وحاصل ضربهما 56. ما العدد الأكبر؟','',8,'خمّن: 7 و 8 ← 7 + 8 = 15 و 7 × 8 = 56 ✔'),
+  QN('عددان متتاليان حاصل ضربهما 132. ما العدد الأصغر؟','',11,'11 × 12 = 132'),
+  QN('مكعب حجمه 343 cm³. ما طول حرفه؟',ME('cbrt(343)'),7,'',{unit:'cm'})],
+ gen:[
+  ()=>{const a=ri(2,12),b=ri(a+1,15);return QN(`مجموع عددين ${a+b} وحاصل ضربهما ${a*b}. ما العدد الأكبر؟`,'',b,`خمّن وتحقق: ${a} + ${b} = ${a+b} و ${a} × ${b} = ${a*b}`);},
+  ()=>{const n=ri(4,25);return QN(`عددان متتاليان حاصل ضربهما ${n*(n+1)}. ما العدد الأصغر؟`,'',n,`${n} × ${n+1} = ${n*(n+1)}`);},
+  ()=>{const s=ri(6,35);return QN(`منطقة مربعة مساحتها ${s*s} km². ما طول ضلعها؟ (خمّن وتحقق)`,'',s,`${s}² = ${s*s}`,{unit:'km'});},
+  ()=>{const s=ri(2,10);return QN(`مكعب حجمه ${s**3} cm³. ما طول حرفه؟`,ME(`cbrt(${s**3})`),s,'',{unit:'cm'});}
+ ]});
+
+const PRE1=[QE('5+(-8)'),QE('3+7'),QE('-6-4'),QE('0+(-10)'),QE('-9+8'),QE('7+(-7)'),QE('18+36'),QE('27-65'),QE('-120-40'),QE('-123+35'),QE('118+(-118)'),QE('300-200'),QE('3*12'),QE('6*(-9)'),QE('-23*(-15)'),QE('72/8'),QE('(-125)/5'),QE('-121/(-11)'),
+ QN('حلّ الجملة المفتوحة:',MS('15+?=34'),19),QN('حلّ الجملة المفتوحة:',MS('26-?=13'),13),QN('حلّ الجملة المفتوحة:',MS('?+47=90'),43),QN('حلّ الجملة المفتوحة:',MS('(-8)+?=12'),20),QN('حلّ الجملة المفتوحة:',MS('(-9)+?=-30'),-21),QN('حلّ الجملة المفتوحة:',MS('?-14=-44'),-30),
+ QN('حلّ الجملة المفتوحة:',MS('3*?=36'),12),QN('حلّ الجملة المفتوحة:',MS('(-6)*?=-54'),9),QN('حلّ الجملة المفتوحة:',MS('?*(-5)=45'),-9),QN('حلّ الجملة المفتوحة:',MS('64/?=16'),4),QN('حلّ الجملة المفتوحة:',MS('(-84)/?=7'),-12),QN('حلّ الجملة المفتوحة:',MS('?/(-9)=9'),-81),
+ QN('اكتب بالصورة الأُسّية: ما الأُس؟',`<span class="m">125 = 5×5×5 = 5<sup>?</sup></span>`,3),QN('اكتب بالصورة الأُسّية: ما الأُس؟',`<span class="m">128 = 2×2×2×2×2×2×2 = 2<sup>?</sup></span>`,7)];
+const TEST1=[QE('5*13','احسب ذهنياً:'),QE('(17+8)+2','احسب ذهنياً:'),QE('(13*11)*5','احسب ذهنياً:'),QE('6*(30+3)','احسب ذهنياً:'),QE('9*102','احسب ذهنياً:'),QE('7*(1*13)','احسب ذهنياً:'),QE('8^2','احسب:'),QE('7^0','احسب:'),QE('15^1','احسب:'),QE('10^4','احسب:'),QE('21*10^2','اكتب بالصورة الرقمية:'),QE('4*10^7','اكتب بالصورة الرقمية:'),
+ QN('اكتب باستعمال القوى: ما الأُس؟',PWQ(64,2),6),QN('اكتب باستعمال القوى: ما الأُس؟',PWQ(125,5),3),QN('اكتب باستعمال القوى: ما الأُس؟',PWQ('1 000 000',10),6),
+ QE('(32-9)*(14-8)^2'),QE('88/11+7*(-4)'),QE('(5*22)-(6*15)+10'),QE('72/9+3*(-7)-3*12'),QE('abs(-36)/abs(-6)+13*(-3)'),QE('abs(-45)-abs(-10)+17/(-17)'),
+ QM('«أكثر من X بستة أُس 3»:',[M('X+6^3'),M('6X^3'),M('(X+6)^3'),M('X^3+6')],0),QM('«أقل من 7R بخمسين»:',[M('7R-50'),M('50-7R'),M('7(R-50)'),M('7R+50')],0),QM('«(H − 45) مقسوم على (H + 4)»:',[M('(H-45)/(H+4)'),M('(H+4)/(H-45)'),M('H-45/H+4'),M('(H-45)(H+4)')],0),QM('«8 أُس 2 مضروب في (Y − 5)»:',[M('8^2(Y-5)'),M('8(Y-5)^2'),M('2^8(Y-5)'),M('8^2+(Y-5)')],0),
+ QE('12X^2+7^2+5','جد قيمة العبارة:',{X:6}),QE('3(Y-8)-200','جد قيمة العبارة:',{Y:-20}),QE('4^3(L-5)-9*6^2','جد قيمة العبارة:',{L:-35}),QE('(72/M)-3^2(1-M)','جد قيمة العبارة:',{M:9}),QE('abs(-14)+X^3-36','جد قيمة العبارة:',{X:3}),QE('2V/4-abs(-48)/(2V)','جد قيمة العبارة:',{V:-12}),
+ QEq('V+125=35',-90),QEq('M-33=-66',-33),QEq('64-Y=abs(-72)',-8),QEq('9L=63',7),QEq('S/7=-21',-147),QEq('13N=-52',-4),QEq('abs(-11)M=99',9),QEq('-125/Y=abs(-25)',-5),QEq('X/abs(-8)=256',2048),
+ QE('sqrt(225)','جد:'),QE('sqrt(64)','جد:'),QE('sqrt(100)','جد:'),QE('cbrt(-8)','جد:'),QE('cbrt(729)','جد:'),QE('cbrt(-1000)','جد:'),
+ QN('مثلث ABC قائم الزاوية في B فيه AB = 6 و BC = 8. ما طول الوتر AC؟',ME('AC^2=6^2+8^2'),10)];
+regCH(1,{lessons:L1,pre:PRE1,test:TEST1,summary:[
+ ['خصائص العمليات',['الإبدال: a + b = b + a ، a × b = b × a','التجميع: (a + b) + c = a + (b + c)','التوزيع: a × (b + c) = a×b + a×c']],
+ ['القوى والصورة العلمية',['aⁿ: الأساس a مضروب بنفسه n مرة','a¹ = a ، a⁰ = 1 (a ≠ 0)','الصورة العلمية: عدد × 10ⁿ ، و n عدد الأصفار']],
+ ['ترتيب العمليات',['① الأقواس والقيمة المطلقة ② القوى ③ × و ÷ من اليسار ④ + و − من اليسار','القيمة المطلقة: المسافة بين العدد والصفر، |−4| = |4| = 4']],
+ ['العبارات الجبرية',['أكثر من ← + ، أقل من ← − ، أمثال ← × ، مقسوم على ← ÷','التعويض: استبدل المتغير بقيمته ثم طبّق ترتيب العمليات']],
+ ['المعادلات ذات الخطوة الواحدة',['الجمع ↔ الطرح: X + 25 = 128 ← X = 128 − 25','الضرب ↔ القسمة: 4K = 160 ← K = 160 ÷ 4']],
+ ['الجذور',['√: خذ عاملاً من كل زوج من العوامل المتساوية','∛: خذ عاملاً من كل ثلاثة عوامل متساوية، و ∛(−8) = −2','فيثاغورس: الوتر² = مجموع مربعي الضلعين القائمين']],
+ ['حل المسألة',['افهم ← خطّط ← حُلّ ← تحقّق','التخمين والتحقق: خمّن، تحقق، عدّل حتى تصل']]]});
+</script>
+
+<script>
+/* ================= الفصل الثاني: الأعداد النسبية ================= */
+const MX=(w,n,d,neg)=>`<span class="m">${neg?'−':''}${w}${fr(n,d)}</span>`;
+const FR=(n,d)=>fH(new F(n,d));
+const FRr=(n,d)=>`<span class="m">${n<0?'−':''}${fr(Math.abs(n),d)}</span>`; /* بلا تبسيط */
+const dec=x=>`<span class="m">${String(x).replace('-','−')}</span>`;
+const pct=x=>`<span class="m">${x}%</span>`;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function randFr(maxD,neg){const d=ri(2,maxD||12),n=ri(1,d*2-1);return new F(neg&&Math.random()<.5?-n:n,d);}
+const L2=[];
+/* ---- 2-1 ---- */
+L2.push({id:'2-1',title:'مفهوم الأعداد النسبية ومقارنتها وترتيبها',en:'Concept, Ordering and Comparing the Rational Numbers',page:33,
+ story:'صف فيه 25 طالباً، 15 منهم يفضّلون البرتقال، و6 يفضّلون العنب، و4 يفضّلون التفاح.',
+ idea:['مفهوم الأعداد النسبية','مقارنة الأعداد النسبية','ترتيب الأعداد النسبية'],vocab:['العدد النسبي','البسط','المقام','Q'],
+ screens:[
+ {k:'learn',h:'ما العدد النسبي؟',b:`<div class="def">العدد النسبي: أي عدد يمكن كتابته على صورة <span class="m">${fr('<i>a</i>','<i>b</i>')}</span> حيث a و b عددان صحيحان و <b>b ≠ 0</b>.<br>a البسط و b المقام، ومجموعتها يُرمز لها بالرمز <b>Q</b>.</div><div class="note">الأعداد الصحيحة والكسور العشرية والأعداد الكسرية كلها أعداد نسبية، مثلاً: ${ME('-7=fr(-7,1)')} و ${ME('0.5=fr(5,10)')}</div>`},
+ {k:'ex',h:'تفضيل الفواكه (مثال 1)',p:'عبّر عن نسبة الطلاب لكل نوع.',s:[[FRr(15,25),'البرتقال (25 هو العدد الكلي)'],[FRr(6,25),'العنب'],[FRr(4,25),'التفاح']]},
+ {k:'ex',h:'تحويل إلى صيغة العدد النسبي (مثالا 2 و3)',s:[[`${MX(1,1,2)} = ${FRr(3,2)}`,'عدد كسري ← كسر'],[`${MX(4,3,5,1)} = ${FRr(-23,5)}`,'4 × 5 + 3 = 23 مع الإشارة'],[`${dec(3.112)} = ${FRr(3112,1000)}`,'ثلاث مراتب عشرية ← المقام 1000'],[`${dec(0.033)} = ${FRr(33,1000)}`,'']]},
+ {k:'w',h:'ضع العدد على مستقيم الأعداد',w:'qline',b:'اسحب المؤشر إلى موضع العدد النسبي المطلوب.'},
+ {k:'learn',h:'المقارنة والضرب التبادلي',b:`<div class="def">نوحّد المقامات ثم نقارن البسوط. أو نستعمل <b>الضرب التبادلي</b>:<br>${ME('fr(a,b)=fr(c,d)')} ⟺ ${ME('a*d=c*b')} (حاصل ضرب الطرفين = حاصل ضرب الوسطين)</div>`},
+ {k:'ex',h:'مثال 4 (ii)',p:`قارن ${FRr(-4,5)} و ${FRr(-5,7)}`,s:[[`${FRr(-4,5)} = ${FRr(-28,35)}`,'اضرب في 7'],[`${FRr(-5,7)} = ${FRr(-25,35)}`,'اضرب في 5'],[`${FRr(-28,35)} &lt; ${FRr(-25,35)}`,'−28 أصغر من −25']],a:'إذن −4/5 &lt; −5/7'},
+ {k:'chk',q:QCv(FRr(3,8),FRr(2,4),3/8,.5,'3 × 4 = 12 و 8 × 2 = 16')},
+ {k:'ex',h:'ترتيب (مثال 5)',p:`رتّب تصاعدياً: ${dec(2.3)} ، ${MX(2,1,6)} ، ${dec(-2.4)}`,s:[[dec(-2.4),'السالب هو الأصغر'],[`${dec(2.3)} = ${FRr(23,10)} = ${FRr(69,30)}`,''],[`${MX(2,1,6)} = ${FRr(13,6)} = ${FRr(65,30)}`,''],[`${dec(-2.4)} &lt; ${MX(2,1,6)} &lt; ${dec(2.3)}`,'']]},
+ {k:'chk',q:QO([[FRr(2,3),2/3],[FRr(4,7),4/7],[FRr(3,5),.6]],'desc')}
+ ],
+ quiz:[QN('اكتب بصيغة العدد النسبي (كسر):',dec(0.3),'3/10'),QN('اكتب بصيغة العدد النسبي:',dec(1.9),'19/10'),QN('اكتب بصيغة العدد النسبي:',dec(7.45),'745/100'),QN('اكتب بصيغة العدد النسبي (كسر):',MX(4,2,3),'14/3'),QN('اكتب بصيغة العدد النسبي (كسر):',MX(2,4,5),'14/5'),QN('اكتب بصيغة العدد النسبي (كسر):',MX(6,6,9),'60/9'),
+  QCv(FRr(8,12),FRr(4,6),8/12,4/6),QCv(FRr(3,4),FRr(3,7),3/4,3/7),QCv(FRr(3,9),FRr(5,11),3/9,5/11),QCv(FRr(9,5),FRr(4,6),9/5,4/6),QCv(MX(3,6,7),MX(4,4,5),3+6/7,4.8),QCv(MX(1,9,10),MX(2,1,11),1.9,2+1/11),QCv(FRr(7,9),FRr(4,7),7/9,4/7),QCv(FRr(2,7),FRr(5,8),2/7,5/8),
+  QO([[dec(3.45),3.45],[MX(3,6,7),3+6/7],[dec(3.5),3.5]],'asc'),
+  QO([['1.43 m',1.43],['1.45 m',1.45],['1.47 m',1.47]],'desc','أسامة 1.43 ، مازن 1.45 ، أزهر 1.47: من الأطول إلى الأقصر'),
+  QN('مدرسة فيها 20 مدرساً ومدرسة، منهم 12 مدرسة. ما العدد النسبي للمدرسات؟','', '12/20'),
+  QN('تبلغ نسبة المياه نحو 0.71 من سطح الأرض. عبّر عنها بعدد نسبي:',dec(0.71),'71/100'),
+  QM(`لدى هبة 0.45 كغم من الذهب ولدى هالة ${FRr(16,20)} كغم. أيّهما لديها ذهب أكثر؟`,['هالة','هبة','متساويتان'],0,'16/20 = 0.8 وهي أكبر من 0.45'),
+  QN('يقرأ سامر 3 ساعات يومياً. عبّر عن ساعات القراءة بالنسبة إلى ساعات اليوم:','','3/24')],
+ gen:[
+  ()=>{const k=pick([1,2,3]),n=ri(1,10**k-1),neg=Math.random()<.3,w=ri(0,9);const v=(neg?-1:1)*(w+n/10**k);return QN('اكتب بصيغة العدد النسبي (كسر):',dec(+v.toFixed(k)),String(new F((neg?-1:1)*(w*10**k+n),10**k)),`المقام ${10**k} لأن عدد المراتب العشرية ${k}`);},
+  ()=>{const d=ri(2,9),n=ri(1,d-1),w=ri(1,9),neg=Math.random()<.3;return QN('اكتب بصيغة العدد النسبي (كسر):',MX(w,n,d,neg),String(new F((neg?-1:1)*(w*d+n),d)),`${w} × ${d} + ${n} = ${w*d+n}`);},
+  ()=>{let a,b;do{a=randFr(12,true);b=randFr(12,true);}while(a.eq(b)&&Math.random()<.7);return QCv(fH(a),fH(b),a.v,b.v,`وحّد المقامات أو استعمل الضرب التبادلي`);},
+  ()=>{const a=randFr(9,false),k=ri(2,5);return QCv(fH(a),FRr(a.n*k,a.d*k),a.v,a.v,'الكسران متكافئان');},
+  ()=>{const xs=[];while(xs.length<3){const f=randFr(9,true);if(!xs.some(x=>x.eq(f)))xs.push(f);}return QO(xs.map(f=>[fH(f),f.v]),pick(['asc','desc']));},
+  ()=>{const xs=[+(ri(-50,50)/10).toFixed(1),+(ri(-500,500)/100).toFixed(2)];const f=randFr(8,true);return QO([[dec(xs[0]),xs[0]],[dec(xs[1]),xs[1]],[fH(f),f.v]],'asc');}
+ ]});
+/* ---- 2-2 ---- */
+L2.push({id:'2-2',title:'العمليات على الأعداد النسبية',en:'Operations Over the Rational Numbers',page:37,
+ story:'أكل سامي 2/5 من كعكة، وأكل أمجد 1/4 من كعكة أخرى. ما العدد النسبي الذي يدل على ما أكلاه من الكعكتين؟',
+ idea:['العمليات الأربع على الأعداد النسبية (+ ، − ، × ، ÷)'],vocab:['توحيد المقامات','النظير الجمعي','مقلوب الكسر'],
+ screens:[
+ {k:'learn',h:'الجمع: وحّد المقامات أولاً',b:`<div class="def">${ME('fr(1,4)+fr(2,5)=fr(5,20)+fr(8,20)=fr(13,20)')}</div><div class="note">إشارتان متشابهتان: اجمع القيمتين المطلقتين وضع الإشارة نفسها.<br>إشارتان مختلفتان: اطرح القيمتين المطلقتين وضع إشارة العدد الأكبر قيمةً مطلقة.</div>`},
+ {k:'w',h:'أشرطة الكسور',w:'fbars',b:'غيّر الكسرين وشاهد كيف نوحّد المقامات ونجمع.'},
+ {k:'ex',h:'الكعكتان (مثال 1)',p:ME('fr(1,4)+fr(2,5)'),s:[[ME('fr(5*1,5*4)+fr(4*2,4*5)'),'اضرب حدّي الأول في 5 والثاني في 4'],[ME('fr(5,20)+fr(8,20)'),''],[ME('fr(13,20)'),'اجمع البسطين']]},
+ {k:'ex',h:'مثال 3',p:ME('(-6.8)+(1.7)'),s:[[ME('abs(fr(-68,10))-abs(fr(17,10))'),'إشارتان مختلفتان: اطرح'],[ME('fr(68,10)-fr(17,10)=fr(51,10)'),''],[ME('-5.1'),'إشارة الأكبر قيمةً مطلقة (السالب)']]},
+ {k:'learn',h:'الطرح = الجمع مع النظير',b:`<div class="def">${ME('fr(5,4)-fr(11,6)=fr(5,4)+(fr(-11,6))')}</div>`},
+ {k:'ex',h:'مثال 4',p:ME('fr(5,4)-fr(11,6)'),s:[[ME('fr(15,12)+(fr(-22,12))'),'وحّد المقامات'],[ME('fr(22,12)-fr(15,12)=fr(7,12)'),'اطرح القيمتين المطلقتين'],[ME('fr(-7,12)'),'إشارة الأكبر قيمةً مطلقة']]},
+ {k:'learn',h:'الضرب والقسمة',b:`<div class="def">إشارتان متشابهتان ← الناتج <b>موجب</b>. إشارتان مختلفتان ← الناتج <b>سالب</b>.<br>القسمة: حوّل ÷ إلى × واقلب الكسر الثاني: ${ME('fr(a,b)/fr(c,d)=fr(a,b)*fr(d,c)')}</div>`},
+ {k:'ex',h:'مثال 5 (ii)',p:ME('fr(-9,4)/(fr(-12,5))'),s:[[ME('fr(-9,4)*fr(-5,12)'),'اقلب الكسر الثاني'],[ME('fr((-9)*(-5),4*12)'),'اضرب البسطين والمقامين'],[ME('fr(45,48)=fr(15,16)'),'سالب × سالب = موجب، ثم بسّط']]},
+ {k:'chk',q:QE('fr(2,7)+fr(5,8)','جد الناتج (يمكنك كتابة الكسر بالزر ⁄):')},
+ {k:'chk',q:QE('fr(-4,11)/fr(-6,8)','جد الناتج:')}
+ ],
+ quiz:[QE('fr(4,6)+fr(2,3)'),QE('fr(5,6)+fr(4,9)'),QE('fr(7,12)+fr(3,8)'),QE('-4.6+(-3.7)'),QE('8.5+(-9.6)'),QE('fr(3,4)-fr(6,5)'),QE('fr(7,9)-fr(8,5)'),QE('fr(11,10)-fr(12,15)'),QE('2.10*(-2)'),QE('4*11.2'),QE('-5*(-3.1)'),QE('fr(8,9)/fr(2,3)'),
+  QE('-5.2+(-1.7)'),QE('fr(3,5)+fr(2,8)'),QE('fr(4,9)+fr(5,12)'),QE('fr(5,4)-fr(8,7)'),QE('6.4+(-8.7)'),QE('fr(15,14)/fr(2,3)'),QE('-fr(9,10)/fr(6,5)'),QE('-3*(-10.3)'),QE('13.2/2'),
+  QN('جد الناتج:',`<span class="m">${MX(1,2,3)} × ${FRr(-3,10)}</span>`,'-1/2'),QN('جد الناتج:',`<span class="m">${MX(3,1,2,1)} ÷ ${FRr(-2,7)}</span>`,'49/4'),
+  QN('معجنات: اشترت سارة 3/4 كغم طحيناً أبيض و1/3 كغم أسمر. ما مقدار ما اشترته؟',ME('fr(3,4)+fr(1,3)'),'13/12','',{unit:'كغم'}),
+  QN('كهرباء: ثلاثة أسلاك متساوية، طول أحدها 2.25m. ما مجموع أطوالها؟',ME('3*2.25'),6.75,'',{unit:'m'}),
+  QN('رسم: لوحة طولها 3/4 متر وعرضها 1/2 متر. ما مساحتها؟',ME('fr(3,4)*fr(1,2)'),'3/8','',{unit:'m²'}),
+  QN('شريط: طوله 3 1/5 m قُطع إلى 4 قطع متساوية. ما طول القطعة؟',`<span class="m">${MX(3,1,5)} ÷ 4</span>`,'4/5','',{unit:'m'}),
+  QE('(-3.2)*(-3)*(-1)')],
+ gen:[
+  ()=>{const a=randFr(9,true),b=randFr(9,true);return QE(`fr(${sv(a.n)},${a.d})+fr(${sv(b.n)},${b.d})`.replace(/fr\(\((-\d+)\),/g,'fr($1,'),'جد الناتج:');},
+  ()=>{const a=randFr(9,false),b=randFr(9,false);return QE(`fr(${a.n},${a.d})-fr(${b.n},${b.d})`,'جد الناتج:');},
+  ()=>{const a=rnz(-99,99)/10,b=rnz(-99,99)/10;return QE(`${a}+(${b})`,'جد الناتج:');},
+  ()=>{const a=randFr(9,true),b=randFr(9,true);return QE(`fr(${a.n},${a.d})*fr(${b.n},${b.d})`,'جد الناتج:');},
+  ()=>{const a=randFr(9,true),b=randFr(9,true);return QE(`fr(${a.n},${a.d})/fr(${b.n},${b.d})`,'جد الناتج:');},
+  ()=>{const a=ri(2,9),b=+(ri(-99,99)/10).toFixed(1)||1.5;return QE(`${sv(a*(Math.random()<.5?-1:1))}*${b<0?'(-'+(-b)+')':b}`,'جد الناتج:');}
+ ]});
+/* ---- 2-3 ---- */
+L2.push({id:'2-3',title:'النسبة المئوية وتقديرها',en:'Percentages and Estimation',page:41,
+ story:'تقوم بعض المتاجر بتخفيض أسعار البضائع بنسب مئوية مختلفة في أيام الأعياد، وأحياناً تكون هناك زيادة في الأسعار.',
+ idea:['إيجاد النسبة المئوية','تقدير النسبة المئوية'],vocab:['النسبة المئوية %','التقدير'],
+ screens:[
+ {k:'learn',h:'النسبة المئوية',b:`<div class="def">النسبة المئوية: عدد نسبي <b>مقامه 100</b>، ورمزها %.<br>${ME('fr(20,100)')} = 20% &nbsp;&nbsp; و &nbsp;&nbsp; 33% = ${ME('fr(33,100)=0.33')}</div>`},
+ {k:'w',h:'شبكة المئة',w:'pgrid',b:'حرّك المنزلق: كل مربع صغير يساوي 1%.'},
+ {k:'ex',h:'شراء ساعة (مثال 2)',p:'سعر الساعة 50000 دينار والتخفيض 20%. ما السعر بعد التخفيض؟',s:[[`20% = ${ME('fr(20,100)=fr(1,5)')}`,'بسّط النسبة'],[ME('fr(1,5)*50000=10000'),'مقدار التخفيض'],[ME('50000-10000=40000'),'السعر الجديد']],a:'سعر الساعة بعد التخفيض 40000 دينار'},
+ {k:'w',h:'حاسبة التخفيضات',w:'discount'},
+ {k:'learn',h:'تقدير النسبة المئوية',b:`<div class="def">قرّب البسط أو المقام لتحصل على كسر بسيط، ثم حوّله إلى نسبة مئوية.</div>`},
+ {k:'ex',h:'مثال 3 (i)',p:`قدّر ${FRr(15,24)}`,s:[[`${FRr(15,24)} ≈ ${FRr(15,25)}`,'قرّب المقام: 24 ≈ 25'],[`${FRr(15,25)} = ${FRr(60,100)}`,'اضرب في 4'],['60%','التقدير']]},
+ {k:'ex',h:'فندق (مثال 4)',p:'فندق فيه 54 غرفة، 11 منها فارغة. قدّر النسبة المئوية للغرف الفارغة.',s:[[`${FRr(11,54)} ≈ ${FRr(11,55)} = ${FRr(1,5)}`,'قرّب 54 إلى 55'],[`${FRr(1,5)} = ${FRr(20,100)} = 20%`,'']]},
+ {k:'chk',q:QN('اكتب بصيغة نسبة مئوية:',FRr(79,20),395,'79/20 = 395/100',{unit:'%'})},
+ {k:'chk',q:QM(`قدّر النسبة المئوية للعدد ${FRr(33,49)}`,['66%','33%','49%','80%'],0,'33/49 ≈ 33/50 = 66/100')}
+ ],
+ quiz:[QN('اكتب بصيغة نسبة مئوية:',FRr(1,100),1,'',{unit:'%'}),QN('اكتب بصيغة نسبة مئوية:',FRr(14,100),14,'',{unit:'%'}),QN('اكتب بصيغة نسبة مئوية:',FRr(99,10),990,'99/10 = 990/100',{unit:'%'}),QN('اكتب بصيغة نسبة مئوية:',FRr(20,5),400,'',{unit:'%'}),QN('اكتب بصيغة نسبة مئوية:',FRr(80,25),320,'',{unit:'%'}),QN('اكتب بصيغة نسبة مئوية:',FRr(54,4),1350,'',{unit:'%'}),
+  QN('اكتب بصيغة كسر عشري:',pct(17),.17),QN('اكتب بصيغة كسر عشري:',pct(98),.98),QN('اكتب بصيغة كسر عشري:',pct(35),.35),QN('اكتب بصيغة كسر عشري:',pct(70),.7),
+  QM(`قدّر النسبة المئوية للعدد ${FRr(12,21)}`,['60%','40%','21%','12%'],0,'12/21 ≈ 12/20 = 60%'),QM(`قدّر النسبة المئوية للعدد ${FRr(10,99)}`,['10%','99%','1%','50%'],0,'10/99 ≈ 10/100'),QM(`قدّر النسبة المئوية للعدد ${MX(1,1,3)}`,['133%','13%','33%','100%'],0,'4/3 ≈ 1.33'),
+  QM('دواجن: زاد إنتاج البيض من 340 إلى 520 يومياً. ما تقدير النسبة المئوية للزيادة؟',['50%','180%','25%','150%'],0,'الزيادة 180، و 180/340 ≈ 180/360 = 1/2'),
+  QN('حسابات: راتب موظف 500000 دينار وحصل على علاوة 5%. ما الراتب بعد الزيادة؟','<span class="m">500000 + 5% × 500000</span>',525000,'العلاوة 25000',{unit:'دينار'}),
+  QN('ما العدد النسبي الذي تمثّله النسبة 55.5%؟ (اكتبه كسراً)',pct(55.5),'555/1000'),
+  QM('يقول أيمن إن تقدير النسبة المئوية للكسر 11/24 هو 70%. هل هو محق؟',['لا، التقدير نحو 50%','نعم، صحيح','لا، التقدير نحو 24%','لا، التقدير نحو 11%'],0,'11/24 ≈ 12/24 = 1/2 = 50%'),
+  QM(`أي النسبتين المئويتين التقديريتين أكبر: ${FRr(8,9)} أم ${FRr(15,19)}؟`,[FRr(8,9),FRr(15,19),'متساويتان'],0,'8/9 ≈ 89% و 15/19 ≈ 79%')],
+ gen:[
+  ()=>{const d=pick([2,4,5,10,20,25,50]),n=ri(1,d*3);return QN('اكتب بصيغة نسبة مئوية:',FRr(n,d),n*100/d,`${n}/${d} = ${n*100/d}/100`,{unit:'%'});},
+  ()=>{const p=ri(1,150);return QN('اكتب بصيغة كسر عشري:',pct(p),p/100,`${p}% = ${p}/100`);},
+  ()=>{const p=pick([5,10,15,20,25,30,40,50,75]),y=pick([20000,40000,60000,80000,120000,200000,250000,500000]);return QN(`تخفيض: سعر سلعة ${fmt(y)} دينار والتخفيض ${p}%. ما السعر بعد التخفيض؟`,'',y-y*p/100,`التخفيض = ${fmt(y*p/100)}`,{unit:'دينار'});},
+  ()=>{const p=pick([1,2,3,4,5,6,7,8,9,10,12,20]),y=pick([1000,5000,20000,45000,100000,350000,4000000]);return QN('جد الناتج:',`<span class="m">${p}% × ${y}</span>`,y*p/100);},
+  ()=>{const [n,d,ans,ds]=pick([[19,40,'50%',['19%','40%','25%']],[24,49,'50%',['24%','75%','49%']],[9,31,'30%',['9%','31%','60%']],[17,26,'65%',['17%','26%','40%']],[7,36,'20%',['7%','36%','50%']],[49,51,'100%',['49%','51%','50%']],[31,99,'31%',['99%','3%','60%']]]);return QM(`قدّر النسبة المئوية للعدد ${FRr(n,d)}`,[ans,...ds],0,'قرّب البسط أو المقام إلى كسر بسيط');}
+ ]});
+/* ---- 2-4 ---- */
+L2.push({id:'2-4',title:'الربح والتقسيم التناسبي',en:'Profit and Proportional Division',page:45,
+ story:'يعمل الكثيرون في التجارة والصناعة فيكسبون المال، ويختلف المكسب بحسب نسبة الربح.',
+ idea:['تعلّم الربح','تعلّم التقسيم التناسبي'],vocab:['الربح','التقسيم التناسبي','الحصص'],
+ screens:[
+ {k:'learn',h:'الربح',b:`<div class="def">الربح: المكسب من التجارة أو الصناعة.<br><b>مقدار الربح = نسبة الربح × المبلغ</b><br><b>السعر الكلي = الكلفة + الربح</b></div>`},
+ {k:'ex',h:'سيارة ماهر (مثال 1)',p:'اشترى ماهر سيارة بـ 10 ملايين دينار وباعها بزيادة 10%. ما ربحه؟',s:[[`10% = ${ME('fr(10,100)=fr(1,10)')}`,''],[ME('10000000*fr(1,10)=1000000'),'']],a:'ربح ماهر مليون دينار'},
+ {k:'ex',h:'الثلاجة (مثال 2)',p:'كلفة صناعة ثلاجة 300000 دينار ونسبة الربح 5%. ما السعر الكلي؟',s:[[ME('fr(1,20)*300000=15000'),'مقدار الربح (5% = 1/20)'],[ME('300000+15000=315000'),'السعر الكلي']]},
+ {k:'learn',h:'التقسيم التناسبي',b:`<div class="def">تقسيم مبلغ وفق نسبة معلومة a : b<br>① عدد الحصص = a + b<br>② حصة الأول = ${ME('fr(a,a+b)')} × المبلغ ، وحصة الثاني = ${ME('fr(b,a+b)')} × المبلغ</div>`},
+ {k:'w',h:'مقسّم المبالغ',w:'split',b:'غيّر المبلغ والنسبة، وشاهد الشريط ينقسم إلى حصص.'},
+ {k:'ex',h:'مؤسسة سامر وعمار (مثال 3)',p:'ربحا 150000 دينار، والتقسيم بنسبة 4 : 6.',s:[[ME('4+6=10'),'عدد الحصص'],[ME('fr(4,10)*150000=60000'),'حصة سامر'],[ME('fr(6,10)*150000=90000'),'حصة عمار']]},
+ {k:'ex',h:'الموظفون (مثال 5)',p:'20 موظفاً، نسبة الذكور إلى الإناث 3/2.',s:[[ME('3+2=5'),'عدد الحصص'],[ME('fr(3,5)*20=12'),'الذكور'],[ME('fr(2,5)*20=8'),'الإناث']]},
+ {k:'chk',q:QN('قسّم 640000 بنسبة 3 : 5. ما الحصة الأولى؟','',240000,ME('fr(3,8)*640000=240000'))}
+ ],
+ quiz:[QN('جد الناتج:','<span class="m">9% × 5000000</span>',450000),QN('جد الناتج:','<span class="m">3% × 120000</span>',3600),QN('جد الناتج:','<span class="m">11% × 4000000</span>',440000),QN('جد الناتج:','<span class="m">6% × 350000</span>',21000),QN('جد الناتج:','<span class="m">7% × 60000</span>',4200),QN('جد الناتج:','<span class="m">10% × 45000</span>',4500),
+  QN('قسّم 210000 بنسبة 3 : 4. ما الحصة الأولى؟','',90000),QN('قسّم 100000 بنسبة 2 : 3. ما الحصة الثانية؟','',60000),QN('قسّم 240000 بنسبة 5 : 7. ما الحصة الأولى؟','',100000),QN('قسّم 169000 بنسبة 6 : 7. ما الحصة الثانية؟','',91000),QN('قسّم 121000 بنسبة 2 : 9. ما الحصة الأولى؟','',22000),QN('قسّم 320000 بنسبة 3 : 5. ما الحصة الثانية؟','',200000),QN('قسّم 280000 بنسبة 5 : 9. ما الحصة الأولى؟','',100000),
+  QN('ملعب مستطيل نسبة عرضه إلى طوله 2 : 3 ومحيطه 300m. ما طوله؟','',90,'نصف المحيط 150 ← الطول = 3/5 × 150',{unit:'m'}),
+  QN('منزل: اشترى أحمد داراً بـ 220 مليون دينار وباعها بربح 7%. كم مليوناً ربح؟','',15.4,'',{unit:'مليون'}),
+  QN('كرات: 721 كرة حمراء وزرقاء بنسبة 3 : 4. كم كرة حمراء؟','',309),
+  QN('بطاقات: عرض مهند 30% من بطاقاته، وكان ما عرضه 36 بطاقة. كم بطاقة لديه؟','',120,'30% من X = 36 ← X = 36 × 100 ÷ 30'),
+  QN('فاكهة: صندوق فيه 36 حبة، نسبة البرتقال إلى التفاح 5/7. كم برتقالة؟','',15),
+  QN('إذا كانت 5% تساوي 10000 دينار، فما المبلغ الأصلي؟','',200000,'',{unit:'دينار'})],
+ gen:[
+  ()=>{const p=pick([2,3,4,5,6,8,10,12,15,20,25]),y=pick([40000,60000,100000,200000,300000,500000,1000000,2000000]);return QN(`ربح: كلفة سلعة ${fmt(y)} دينار ونسبة الربح ${p}%. ما السعر الكلي؟`,'',y+y*p/100,`الربح = ${fmt(y*p/100)}`,{unit:'دينار'});},
+  ()=>{const a=ri(1,9),b=ri(1,9),u=pick([1000,2000,5000,10000,20000,50]);const T=(a+b)*u*ri(1,6);const first=Math.random()<.5;return QN(`قسّم ${fmt(T)} بنسبة ${a} : ${b}. ما الحصة ${first?'الأولى':'الثانية'}؟`,'',(first?a:b)*T/(a+b),`عدد الحصص ${a+b}`);},
+  ()=>{const p=pick([5,10,20,25,40,50]),x=pick([200,400,1000,4000,20000]);return QN(`إذا كانت ${p}% من مبلغ تساوي ${fmt(x*p/100)}، فما المبلغ؟`,'',x);},
+  ()=>{const a=ri(1,5),b=ri(1,5),k=ri(2,12);const P=2*(a+b)*k;return QN(`مستطيل نسبة عرضه إلى طوله ${a} : ${b} ومحيطه ${P}. ما ${Math.random()<.5?'عرضه':'طوله'}؟`.replace(/ما (عرضه|طوله)؟$/,m=>m),'',null);}
+ ]});
+L2[3].gen[3]=()=>{const a=ri(1,5),b=a+ri(1,4),k=ri(2,12);const P=2*(a+b)*k;const w=Math.random()<.5;return QN(`مستطيل نسبة عرضه إلى طوله ${a} : ${b} ومحيطه ${P}. ما ${w?'عرضه':'طوله'}؟`,'',(w?a:b)*k,`نصف المحيط ${P/2} يُقسَم بنسبة ${a} : ${b}`);};
+/* ---- 2-5 ---- */
+L2.push({id:'2-5',title:'التناسب الطردي والعكسي',en:'Direct Variation and Inverse Variation',page:49,
+ story:'ينتج العراق ملايين البراميل من النفط يومياً؛ وزيادة مبيعات النفط تعني زيادة الواردات.',
+ idea:['تعلّم التناسب الطردي','تعلّم التناسب العكسي'],vocab:['التناسب الطردي','التناسب العكسي','الثابت C'],
+ screens:[
+ {k:'learn',h:'التناسب الطردي',b:`<div class="def">زيادة مقدار تتبعها زيادة مقدار آخر بنسبة ثابتة.<br>A و B متناسبان طردياً إذا كان ${ME('fr(A,B)=C')} (ثابت)</div>`},
+ {k:'ex',h:'التلفزيونات (مثال 1)',p:'سعر جهازَي تلفزيون 500000 دينار. ما سعر ثلاثة أجهزة؟',s:[[ME('fr(500000,2)=250000=C'),'سعر الجهاز الواحد'],[ME('3*250000=750000'),'سعر ثلاثة أجهزة']]},
+ {k:'learn',h:'التناسب العكسي',b:`<div class="def">زيادة مقدار تؤدي إلى <b>نقصان</b> مقدار آخر.<br>A و B متناسبان عكسياً إذا كان ${ME('A*B=C')} (ثابت)</div><div class="note">مثال: كلما زادت سرعة السيارة قلّ الوقت اللازم لقطع المسافة نفسها.</div>`},
+ {k:'w',h:'مختبر التناسب',w:'vary',b:'بدّل بين الطردي والعكسي وحرّك المنزلق؛ راقب الجدول والرسم البياني والثابت C.'},
+ {k:'ex',h:'الطائرة (مثال 2)',p:'طائرة سرعتها 400 km/h قطعت المسافة في 5 ساعات. كم ساعة تحتاج بسرعة 1000 km/h؟',s:[[ME('5*400=2000'),'المسافة = C'],[ME('A*1000=2000'),'تناسب عكسي'],[ME('A=fr(2000,1000)=2'),'ساعتان']]},
+ {k:'chk',q:QM('سرعة سيارة والزمن اللازم لقطع مسافة ثابتة يتناسبان:',['عكسياً','طردياً','لا يتناسبان'],0,'السرعة × الزمن = المسافة (ثابت)')},
+ {k:'chk',q:QN('ثمن 15 كرسياً 105000 دينار. كم كرسياً تشتري بـ 140000 دينار؟','',20,'سعر الكرسي = 7000')}
+ ],
+ quiz:[QN('راكب دراجة يقطع 3 km في 9 دقائق. كم دقيقة يحتاج لقطع 15 km؟','',45,'',{unit:'دقيقة'}),QN('طباعة: يطبع أحمد 30 كلمة في الدقيقة لينجز عمله في 15 دقيقة. إذا طبع 90 كلمة في الدقيقة، فكم دقيقة يحتاج؟','',5,'تناسب عكسي: 30 × 15 = 450',{unit:'دقيقة'}),
+  QN('طلاء: طلى عصام غرفة في 12 ساعة. إذا ساعده رياض بالكفاءة نفسها، فكم ساعة يحتاجان؟','',6,'',{unit:'ساعة'}),QN('إنتاج: معمل فيه ماكنتان تنتجان 300 علبة أسبوعياً. إذا أُضيفت ماكنة ثالثة، كم يصبح الإنتاج؟','',450,'تناسب طردي'),
+  QN('خياطة: يُستعمل 300 m من القماش في الساعة. كم متراً في 5 ساعات؟','',1500,'',{unit:'m'}),QN('فرن: 4 عمال يخبزون 200 كغم في 18 ساعة. كم عاملاً يحتاج الفرن ليخبز 300 كغم في المدة نفسها؟','',6),
+  QN('جدول تناسب طردي فيه C = 10 و B = 4. جد A.','',40),QN('جدول تناسب طردي فيه C = 5 و B = 13. جد A.','',65),QN('جدول تناسب عكسي فيه C = 64 و A = 8. جد B.','',8),QN('جدول تناسب عكسي فيه C = 64 و B = 16. جد A.','',4),QN('جدول تناسب طردي فيه C = 2 و A = 64. جد B.','',32),
+  QM('عدد الأشخاص وحصة كل منهم من مبلغ ثابت يتناسبان:',['عكسياً','طردياً'],0)],
+ gen:[
+  ()=>{const u=pick([500,1000,2500,7000,12000,25000]),a=ri(2,9),b=ri(2,15);return QN(`سعر ${a} قطع ${fmt(u*a)} دينار. ما سعر ${b} قطع؟`,'',u*b,'تناسب طردي',{unit:'دينار'});},
+  ()=>{const C=pick([12,24,36,48,60,72,120]);const ds=[];for(let d=2;d<=C/2;d++)if(C%d===0)ds.push(d);const a=pick(ds);let b=pick(ds.filter(x=>x!==a))||a;return QN(`${a} عمال ينجزون عملاً في ${C/a} ساعات. كم ساعة يحتاج ${b} عمال؟`,'',C/b,`تناسب عكسي: ${a} × ${C/a} = ${C}`,{unit:'ساعة'});},
+  ()=>{const v=pick([40,50,60,80,100,120]),t=pick([2,3,4,5,6]);const D=v*t;const v2=pick([40,50,60,80,100,120,150,200].filter(x=>D%x===0&&x!==v));if(!v2)return null;return QN(`سيارة سرعتها ${v} km/h قطعت المسافة في ${t} ساعات. كم ساعة تحتاج بسرعة ${v2} km/h؟`,'',D/v2,`المسافة = ${D}`,{unit:'ساعة'});},
+  ()=>{const C=ri(2,12),B=ri(2,20);const dir=Math.random()<.5;return dir?QN(`تناسب طردي فيه C = ${C} و B = ${B}. جد A.`,ME('fr(A,B)=C'),C*B):QN(`تناسب عكسي فيه C = ${C*B} و B = ${B}. جد A.`,ME('A*B=C'),C);},
+  ()=>{const [t,a]=pick([['عدد العمال والزمن اللازم لإنجاز عمل ثابت','عكسياً'],['عدد الكيلوغرامات والثمن الكلي','طردياً'],['المسافة المقطوعة بسرعة ثابتة والزمن','طردياً'],['عدد الأشخاص وحصة كل منهم من مبلغ ثابت','عكسياً'],['عدد الصفحات المطبوعة وزمن الطباعة','طردياً'],['عدد الصنابير وزمن ملء الحوض','عكسياً']]);return QM(`${t} يتناسبان:`,[a,a==='طردياً'?'عكسياً':'طردياً'],0);}
+ ]});
+/* ---- 2-6 ---- */
+const near=n=>{const r=Math.sqrt(n);return Math.floor(r);};
+function rootQ(n,k){const r=k===2?Math.sqrt(n):Math.cbrt(n),lo=Math.floor(r+1e-9),hi=lo+1;const src=k===2?`sqrt(${n})`:`cbrt(${n})`;return QM(`${M(src)} يقع بين:`,[`${lo} و ${hi}`,`${lo-1} و ${lo}`,`${hi} و ${hi+1}`,`${Math.max(1,lo-2)} و ${hi+2}`],0,`${lo}${k===2?'²':'³'} = ${lo**k} و ${hi}${k===2?'²':'³'} = ${hi**k}`);}
+function estQ(n,k){const r=k===2?Math.sqrt(n):Math.cbrt(n),lo=Math.floor(r+1e-9),hi=lo+1,dl=n-lo**k,dh=hi**k-n;const band=dl<dh*0.6?2:dh<dl*0.6?8:5;const ans=(lo+band/10).toFixed(1);const src=k===2?`sqrt(${n})`:`cbrt(${n})`;
+ const ds=[(lo+(band===2?8:2)/10).toFixed(1),(hi+band/10).toFixed(1),(lo-1+band/10).toFixed(1)];return QM(`أفضل تقدير للعدد ${M(src)}:`,[ans,...ds],0,`${n} أقرب إلى ${dl<dh?lo**k:hi**k}، لذا ${M(src)} ≈ ${r.toFixed(2)}`);}
+L2.push({id:'2-6',title:'تقدير الجذور التربيعية والتكعيبية',en:'Estimation of Square and Cubic Roots',page:53,
+ story:'نواجه أحياناً أعداداً ليس لها جذور صحيحة لأنها ليست مربعاً كاملاً أو مكعباً كاملاً.',
+ idea:['تقدير الجذور التربيعية','تقدير الجذور التكعيبية'],vocab:['المربع الكامل','المكعب الكامل','الجذر التقديري'],
+ screens:[
+ {k:'learn',h:'كيف نقدّر الجذر؟',b:`<div class="def">① جد أقرب مربع كامل <b>أصغر</b> من العدد وأقرب مربع كامل <b>أكبر</b> منه.<br>② الجذر يقع بين جذريهما.<br>③ إذا كان العدد أقرب إلى المربع الأصغر نختار 1 أو 2 أو 3 بعد الفارزة، وإذا كان أقرب إلى الأكبر نختار 7 أو 8 أو 9، وفي الوسط 4 أو 5 أو 6.</div>`},
+ {k:'w',h:'مستقيم الجذور',w:'rootline',b:'حرّك العدد وشاهد موقعه بين المربعين الكاملين، وقارن تقديرك بالقيمة الحقيقية.'},
+ {k:'ex',h:'مثال 1 (i)',p:M('sqrt(17)'),s:[[MLT('16<17<25'),'أقرب مربعين كاملين'],[MLT('4<sqrt(17)<5'),''],[ME('17-16=1'),'17 أقرب إلى 16'],['√17 ≈ 4.1 ، 4.2 ، 4.3','']]},
+ {k:'ex',h:'مثال 4 (ii)',p:M('cbrt(201)'),s:[[MLT('125<201<216'),'أقرب مكعبين كاملين'],[MLT('5<cbrt(201)<6'),''],[ME('216-201=15'),'201 أقرب إلى 216'],['∛201 ≈ 5.9 ، 5.8 ، 5.7','']]},
+ {k:'chk',q:rootQ(50,2)},{k:'chk',q:estQ(8,2)}
+ ],
+ quiz:[rootQ(8,2),rootQ(111,2),rootQ(370,2),estQ(13,2),estQ(99,2),rootQ(24,3),rootQ(145,3),estQ(33,3),rootQ(230,3),rootQ(891,3),rootQ(1680,2),rootQ(123,2),estQ(275,2),rootQ(166,3),estQ(175,2),rootQ(710,3),estQ(71,2),rootQ(13,3),rootQ(88,3),
+  QM('مساحة: أرض مربعة مساحتها 145 m². طول ضلعها تقريباً:',['12 m','13 m','14 m','72 m'],0,'144 < 145 < 169 و 145 قريب جداً من 144'),
+  QM('حديقة مربعة مساحتها 101 m². طول ضلعها تقريباً:',['10 m','11 m','50 m','9 m'],0)],
+ gen:[()=>{let n;do{n=ri(5,400);}while(Number.isInteger(Math.sqrt(n)));return rootQ(n,2);},()=>{let n;do{n=ri(3,999);}while(Number.isInteger(Math.round(Math.cbrt(n)*1e6)/1e6));return rootQ(n,3);},
+  ()=>{let n;do{n=ri(5,200);}while(Number.isInteger(Math.sqrt(n)));return estQ(n,2);},()=>{let n;do{n=ri(10,700);}while(Math.abs(Math.cbrt(n)-Math.round(Math.cbrt(n)))<1e-9);return estQ(n,3);}]});
+
+function pieSVG(n,k,col){let s='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2;s+=`<path d="M50 50 L${50+40*Math.cos(a0)} ${50+40*Math.sin(a0)} A40 40 0 0 1 ${50+40*Math.cos(a1)} ${50+40*Math.sin(a1)}Z" fill="${i<k?col:'#fff'}" stroke="#5B8BD6" stroke-width="1.5"/>`;}return `<svg viewBox="0 0 100 100" style="width:120px;display:block;margin:0 auto">${s}</svg>`;}
+function gridSVG(c,r,cells,col){let s='';for(let y=0;y<r;y++)for(let x=0;x<c;x++)s+=`<rect x="${x*20+2}" y="${y*20+2}" width="20" height="20" fill="${cells.includes(y*c+x)?col:'#fff'}" stroke="#888"/>`;return `<svg viewBox="0 0 ${c*20+4} ${r*20+4}" style="width:${c*30}px;display:block;margin:0 auto">${s}</svg>`;}
+const PRE2=[Object.assign(QN('اكتب الكسر الذي يمثّل الجزء الملوّن:','','2/6'),{fig:pieSVG(6,2,'#A5E9F2')}),Object.assign(QN('اكتب الكسر الذي يمثّل الجزء الملوّن:','','1/4'),{fig:pieSVG(4,1,'#C5E15A')}),Object.assign(QN('اكتب الكسر الذي يمثّل الجزء الملوّن:','','3/9'),{fig:gridSVG(3,3,[0,4,8],'#F7B267')}),Object.assign(QN('اكتب الكسر الذي يمثّل الجزء الملوّن:','','1/6'),{fig:gridSVG(3,2,[1],'#7FB2F0')}),
+ QN('أكتب العدد المناسب في المربع:',`<span class="m">${fr(4,6)} = ${fr(BOX,12)}</span>`,8),QN('أكتب العدد المناسب في المربع:',`<span class="m">${fr(3,9)} = ${fr(BOX,27)}</span>`,9),QN('أكتب العدد المناسب في المربع:',`<span class="m">${fr(2,BOX)} = ${fr(14,49)}</span>`,7),QN('أكتب العدد المناسب في المربع:',`<span class="m">${fr(3,5)} = ${fr(BOX,20)}</span>`,12),
+ QM(`الكسر المكافئ للكسر ${FRr(14,30)} هو:`,[FRr(7,15),FRr(4,7),FRr(3,4),FRr(5,8)],0),QM(`الكسر المكافئ للكسر ${FRr(12,21)} هو:`,[FRr(4,7),FRr(7,15),FRr(4,12),FRr(5,8)],0),QM(`الكسر المكافئ للكسر ${FRr(15,20)} هو:`,[FRr(3,4),FRr(5,8),FRr(4,7),FRr(7,15)],0),QM(`الكسر المكافئ للكسر ${FRr(10,16)} هو:`,[FRr(5,8),FRr(3,4),FRr(4,12),FRr(4,7)],0),QM(`الكسر المكافئ للكسر ${FRr(3,9)} هو:`,[FRr(4,12),FRr(3,4),FRr(5,8),FRr(7,15)],0)];
+const TEST2=[QN('عبّر بصيغة العدد النسبي:',dec(4.9),'49/10'),QN('عبّر بصيغة العدد النسبي:',dec(0.29),'29/100'),QN('عبّر بصيغة العدد النسبي (كسر):',MX(2,1,3),'7/3'),QN('عبّر بصيغة العدد النسبي:',dec(25.9),'259/10'),
+ QCv(FRr(9,16),FRr(4,7),9/16,4/7),QCv(FRr(12,25),FRr(6,8),12/25,6/8),QCv(FRr(4,100),FRr(12,300),.04,.04),
+ QO([[dec(5.3),5.3],[MX(4,1,4),4.25],[dec(-5.4),-5.4]],'asc'),QO([[dec(7.4),7.4],[MX(3,1,2),3.5],[MX(4,1,3),4+1/3]],'asc'),QO([[dec(-4.5),-4.5],[dec(4.22),4.22],[FRr(13,3),13/3]],'asc'),
+ QE('fr(14,9)+fr(3,5)'),QE('fr(3,10)+fr(6,4)'),QE('-4.2+(-2.8)'),QE('7.6+(-6.5)'),QE('fr(7,4)-fr(19,6)'),QE('fr(8,9)-fr(3,7)'),QE('8.4*(-3)'),QE('fr(11,9)/fr(4,5)'),
+ QN('اكتب بصيغة النسبة المئوية:',FRr(8,100),8,'',{unit:'%'}),QN('اكتب بصيغة النسبة المئوية:',FRr(3,4),75,'',{unit:'%'}),QN('اكتب بصيغة النسبة المئوية:',FRr(4,5),80,'',{unit:'%'}),QN('اكتب بصيغة النسبة المئوية:',FRr(3,25),12,'',{unit:'%'}),
+ QN('إذا كانت نسبة الربح 90%، جد الربح للمبلغ:','<span class="m">102</span>',91.8),QN('إذا كانت نسبة الربح 90%، جد الربح للمبلغ:','<span class="m">1250</span>',1125),QN('إذا كانت نسبة الربح 90%، جد الربح للمبلغ:','<span class="m">20312</span>',18280.8),
+ QN('قسّم 15350 بنسبة 2 : 3. ما الحصة الأولى؟','',6140),QN('قسّم 216 بنسبة 1 : 2. ما الحصة الأولى؟','',72),QN('قسّم 1800 بنسبة 4 : 5. ما الحصة الأولى؟','',800),
+ QN('شاشة حاسوب مستطيلة نسبة عرضها إلى طولها 2 : 3 ومحيطها 130cm. ما عرضها؟','',26,'',{unit:'cm'}),QN('يحتاج شارع إلى 25 عموداً كهربائياً. كم عموداً تحتاج ثلاثة شوارع؟','',75),QN('أرض قُسّمت على ثلاث قطع، مساحة كل قطعة 400 m². كم مساحة كل قطعة إذا قُسّمت على ست قطع؟','',200,'',{unit:'m²'}),
+ rootQ(41,2),estQ(14,2),rootQ(500,2),estQ(80,3),estQ(210,3),rootQ(745,3)];
+regCH(2,{lessons:L2,pre:PRE2,test:TEST2,summary:[
+ ['الأعداد النسبية',['العدد النسبي a/b حيث a و b صحيحان و b ≠ 0، ومجموعتها Q','الصحيحة والعشرية والكسرية كلها أعداد نسبية','المقارنة: وحّد المقامات أو استعمل الضرب التبادلي a × d و c × b']],
+ ['العمليات',['الجمع والطرح: وحّد المقامات','إشارتان متشابهتان في الجمع: اجمع وضع الإشارة نفسها، مختلفتان: اطرح وضع إشارة الأكبر قيمةً مطلقة','الطرح = جمع مع النظير','الضرب والقسمة: متشابهتان ← موجب، مختلفتان ← سالب','القسمة: اقلب الكسر الثاني واضرب']],
+ ['النسبة المئوية',['p% = p/100','تقدير النسبة: قرّب البسط أو المقام إلى كسر بسيط']],
+ ['الربح والتقسيم التناسبي',['الربح = النسبة × المبلغ ، السعر الكلي = الكلفة + الربح','التقسيم بنسبة a : b: الحصة الأولى = a/(a+b) × المبلغ']],
+ ['التناسب',['طردي: A/B = C ثابت (يزيدان معاً)','عكسي: A × B = C ثابت (أحدهما يزيد والآخر يقل)']],
+ ['تقدير الجذور',['حدّد المربعين (أو المكعبين) الكاملين حول العدد','قريب من الأصغر ← 1 ، 2 ، 3 بعد الفارزة؛ قريب من الأكبر ← 7 ، 8 ، 9؛ في الوسط ← 4 ، 5 ، 6']]]});
+</script>
+
+<script>
+/* ===== منطق الخادم المشترك: يعمل في Google Apps Script وفي وضع التجربة داخل المتصفح =====
+   DB adapter: getSetting(k), getExam(id), putExam(ex), listExams(), getAttempt(aid), putAttempt(at), attemptsOf(examId) */
+function X_rat(s){s=String(s==null?'':s).trim().replace(/−/g,'-').replace(/\s+/g,'');var m=s.match(/^(-?)(\d+)\/(\d+)$/);if(m){if(+m[3]===0)return null;return[(m[1]?-1:1)*+m[2],+m[3]];}
+ m=s.match(/^(-?)(\d*)\.?(\d*)$/);if(m&&(m[2]||m[3])){var k=m[3].length;return[(m[1]?-1:1)*(+(m[2]||0)*Math.pow(10,k)+(+(m[3]||0))),Math.pow(10,k)];}return null;}
+function X_eqRat(a,b){var x=X_rat(a),y=X_rat(b);if(!x||!y)return false;return Math.abs(x[0]*y[1]-y[0]*x[1])<1e-6;}
+function X_shuffle(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(var j=n-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t;}return a;}
+function X_code(){return String(Math.floor(10000+Math.random()*89999));}
+function X_id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function X_strip(q,perm){var o={type:q.type,q:q.q||'',m:q.m||'',fig:q.fig||'',pre:q.pre||'',unit:q.unit||'',pts:q.pts||1};
+ if(q.type==='mc')o.choices=perm.map(function(i){return q.choices[i];});
+ else if(q.type==='order'){o.dir=q.dir;o.items=perm.map(function(i){return{h:q.items[i].h};});}
+ else if(q.type==='cmp'){o.x=q.x;o.y=q.y;}
+ else if(q.type==='num'){if(q.frac===false)o.frac=false;if(q.dec===false)o.dec=false;}
+ return o;}
+function X_grade(q,perm,ans){if(ans===undefined||ans===null||ans==='')return null;
+ try{if(q.type==='mc')return perm[+ans]===q.a;
+  if(q.type==='cmp')return ans===q.g;
+  if(q.type==='num')return X_eqRat(ans,q.a);
+  if(q.type==='order'){var seq=ans;if(!seq||seq.length!==q.items.length)return false;var vs=seq.map(function(i){return q.items[perm[i]].v;});for(var k=1;k<vs.length;k++){if(q.dir==='asc'?vs[k-1]>vs[k]:vs[k-1]<vs[k])return false;}return true;}}catch(e){}return false;}
+function X_public(ex){return{id:ex.id,title:ex.title,minutes:ex.minutes,n:ex.qs.length,status:ex.status,total:ex.qs.reduce(function(a,q){return a+(+q.pts||1);},0)};}
+function X_score(ex,at){var sc=0,c=0,w=0,b=0,flags=[];at.layout.forEach(function(L,p){var q=ex.qs[L.qi];var r=X_grade(q,L.perm,at.answers[p]);flags.push(r);if(r===true){sc+=(+q.pts||1);c++;}else if(r===false)w++;else b++;});return{score:sc,correct:c,wrong:w,blank:b,flags:flags};}
+function X_api(DB,action,p){p=p||{};var now=Date.now();
+ var teacher=function(){var pw=DB.getSetting('password');if(!pw||String(p.pw)!==String(pw))throw new Error('كلمة المرور غير صحيحة');};
+ var finalize=function(ex,at){var s=X_score(ex,at);at.score=s.score;at.correct=s.correct;at.wrong=s.wrong;at.blank=s.blank;at.flags=s.flags;at.submitted=at.submitted||now;at.status='done';DB.putAttempt(at);return s;};
+ if(action==='ping')return{ok:true,now:now};
+ if(action==='status'){return{ok:true,init:!!DB.getSetting('password')};}
+ if(action==='setPassword'){var cur=DB.getSetting('password');if(cur&&String(p.old)!==String(cur))throw new Error('كلمة المرور الحالية غير صحيحة');var np=String(p.pw||'').trim();if(np.length<4)throw new Error('كلمة المرور يجب أن تكون 4 أحرف أو أرقام على الأقل');DB.setSetting('password',np);return{ok:true};}
+ if(action==='login'){teacher();return{ok:true,url:DB.appUrl?DB.appUrl():''};}
+ if(action==='createExam'){teacher();var ex={id:X_code(),title:String(p.title||'امتحان').slice(0,80),minutes:Math.max(1,Math.min(300,+p.minutes||15)),shuffle:!!p.shuffle,showScore:!!p.showScore,showAnswers:!!p.showAnswers,status:'open',created:now,qs:p.qs||[]};
+  while(DB.getExam(ex.id))ex.id=X_code();if(!ex.qs.length)throw new Error('اختر سؤالاً واحداً على الأقل');DB.putExam(ex);return{ok:true,exam:X_public(ex)};}
+ if(action==='listExams'){teacher();return{ok:true,exams:DB.listExams().map(function(ex){var ats=DB.attemptsOf(ex.id);var o=X_public(ex);o.created=ex.created;o.started=ats.length;o.done=ats.filter(function(a){return a.status==='done';}).length;return o;}).sort(function(a,b){return b.created-a.created;}),url:DB.appUrl?DB.appUrl():''};}
+ if(action==='setStatus'){teacher();var e1=DB.getExam(p.id);if(!e1)throw new Error('الامتحان غير موجود');e1.status=p.status==='closed'?'closed':'open';DB.putExam(e1);return{ok:true};}
+ if(action==='results'){teacher();var e2=DB.getExam(p.id);if(!e2)throw new Error('الامتحان غير موجود');var ats=DB.attemptsOf(p.id);
+  ats.forEach(function(a){if(a.status!=='done'&&now>a.endsAt+90000)finalize(e2,a);});
+  var per=e2.qs.map(function(){return{c:0,w:0,b:0};});
+  ats.forEach(function(a){if(a.status==='done')a.layout.forEach(function(L,pp){var f=a.flags[pp];var t=per[L.qi];if(f===true)t.c++;else if(f===false)t.w++;else t.b++;});});
+  return{ok:true,now:now,exam:Object.assign(X_public(e2),{qs:e2.qs}),per:per,rows:ats.map(function(a){return{name:a.name,cls:a.cls,status:a.status,start:a.start,endsAt:a.endsAt,submitted:a.submitted,score:a.score,correct:a.correct,wrong:a.wrong,blank:a.blank,tabs:a.tabs||0,answered:Object.keys(a.answers||{}).filter(function(k){var v=a.answers[k];return v!==''&&v!=null;}).length};})};}
+ if(action==='examInfo'){var e3=DB.getExam(String(p.id||'').trim());if(!e3)return{ok:false,err:'رمز الامتحان غير صحيح'};return{ok:true,exam:X_public(e3),now:now};}
+ if(action==='start'){var e4=DB.getExam(String(p.id||'').trim());if(!e4)return{ok:false,err:'رمز الامتحان غير صحيح'};
+  var name=String(p.name||'').trim().replace(/\s+/g,' ').slice(0,60),cls=String(p.cls||'').trim().slice(0,30);if(name.length<3)return{ok:false,err:'اكتب اسمك الكامل'};
+  var key=(name+'|'+cls).toLowerCase();var prev=DB.attemptsOf(e4.id).filter(function(a){return a.key===key;})[0];
+  if(prev&&prev.status==='done')return{ok:false,err:'لقد أنهيت هذا الامتحان مسبقاً بهذا الاسم.'};
+  if(!prev&&e4.status!=='open')return{ok:false,err:'الامتحان مغلق حالياً. راجع مدرّسك.'};
+  var at=prev;if(!at){var order=e4.shuffle?X_shuffle(e4.qs.length):e4.qs.map(function(_,i){return i;});
+   at={aid:X_id(),exam:e4.id,name:name,cls:cls,key:key,start:now,endsAt:now+e4.minutes*60000,status:'live',answers:{},tabs:0,
+    layout:order.map(function(qi){var q=e4.qs[qi];var n=q.type==='mc'?q.choices.length:q.type==='order'?q.items.length:0;return{qi:qi,perm:n?X_shuffle(n):[]};})};DB.putAttempt(at);}
+  if(now>at.endsAt+90000){finalize(e4,at);return{ok:false,err:'انتهى وقت امتحانك.'};}
+  return{ok:true,aid:at.aid,title:e4.title,now:now,endsAt:at.endsAt,answers:at.answers,qs:at.layout.map(function(L){return X_strip(e4.qs[L.qi],L.perm);})};}
+ if(action==='save'||action==='submit'){var at2=DB.getAttempt(p.aid);if(!at2)return{ok:false,err:'المحاولة غير موجودة'};var e5=DB.getExam(at2.exam);
+  if(at2.status==='done')return{ok:false,err:'تم تسليم الامتحان مسبقاً',done:true};
+  var late=now>at2.endsAt+90000;if(!late&&p.answers)at2.answers=p.answers;if(p.tabs!=null)at2.tabs=Math.max(at2.tabs||0,+p.tabs||0);
+  if(action==='save'&&!late){DB.putAttempt(at2);return{ok:true,now:now};}
+  var s=finalize(e5,at2);var out={ok:true,showScore:e5.showScore,showAnswers:e5.showAnswers};
+  if(e5.showScore)out.result={score:s.score,total:e5.qs.reduce(function(a,q){return a+(+q.pts||1);},0),correct:s.correct,wrong:s.wrong,blank:s.blank};
+  if(e5.showAnswers)out.review=at2.layout.map(function(L,pp){return{q:e5.qs[L.qi],perm:L.perm,ans:at2.answers[pp],ok:s.flags[pp]};});
+  return out;}
+ throw new Error('عملية غير معروفة');}
+
+</script>
+<script>
+/* ================= منصة امتحانات ذروة: الواجهة ================= */
+const REAL=typeof google!=='undefined'&&google.script&&google.script.run;
+const MKEY='thirwa_exam_demo';
+function mockLoad(){try{return JSON.parse(localStorage.getItem(MKEY))||null;}catch(e){return null;}}
+let MOCK=mockLoad()||{settings:{password:'1234'},exams:{},attempts:{}};
+const MockDB={getSetting:k=>MOCK.settings[k],setSetting:(k,v)=>{MOCK.settings[k]=v;mockSave();},getExam:id=>MOCK.exams[id]?JSON.parse(JSON.stringify(MOCK.exams[id])):null,putExam:ex=>{MOCK.exams[ex.id]=ex;mockSave();},listExams:()=>Object.values(MOCK.exams),
+ getAttempt:a=>MOCK.attempts[a]?JSON.parse(JSON.stringify(MOCK.attempts[a])):null,putAttempt:at=>{MOCK.attempts[at.aid]=at;mockSave();},attemptsOf:id=>Object.values(MOCK.attempts).filter(a=>a.exam===id).map(a=>JSON.parse(JSON.stringify(a))),appUrl:()=>location.href.split(/[?#]/)[0]};
+function mockSave(){try{localStorage.setItem(MKEY,JSON.stringify(MOCK));}catch(e){}}
+function call(action,payload){const body=JSON.parse(JSON.stringify(payload||{},(k,v)=>v instanceof F?String(v):v));
+ if(REAL)return new Promise((res)=>google.script.run.withSuccessHandler(s=>{try{res(JSON.parse(s));}catch(e){res({ok:false,err:'استجابة غير صالحة'});}}).withFailureHandler(e=>res({ok:false,err:'تعذّر الاتصال بالخادم، تأكد من الإنترنت ثم حاول.',net:true})).api(action,JSON.stringify(body)));
+ return new Promise(res=>setTimeout(()=>{MOCK=mockLoad()||MOCK;try{res(X_api(MockDB,action,body));}catch(e){res({ok:false,err:e.message});}},120));}
+const A=$('#app');
+const CR=`<div class="credit"><small>تصميم</small><b>م.م. ضحى ضياء الزبيدي</b><span>رئيس مهندسين</span></div>`;
+function head(t,sub){$('#xt').textContent=t;$('#xs').textContent=sub||'';}
+let TIMERS=[];function clearT(){TIMERS.forEach(t=>clearInterval(t));TIMERS=[];}
+const fmtTime=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+const fmtDate=t=>t?new Date(t).toLocaleString('ar-IQ',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}):'';
+let SKEW=0;
+function ask(t,yes){return new Promise(res=>{const d=document.createElement('div');d.className='xmodal';d.innerHTML=`<div class="card" style="text-align:center"><h3>${t}</h3><div class="nav" style="justify-content:center"><button class="btn green" id="y">${yes||'نعم'}</button><button class="btn ghost" id="n">رجوع</button></div></div>`;document.body.appendChild(d);d.querySelector('#y').onclick=()=>{d.remove();res(true);};d.querySelector('#n').onclick=()=>{d.remove();res(false);};});}
+
+/* ---------- البدء ---------- */
+function boot(){if(REAL){google.script.url.getLocation(loc=>route(loc.parameter||{}));}else{const p=Object.fromEntries(new URLSearchParams(location.search));route(p);}
+ if(!REAL)$('#demo').hidden=false;}
+function route(p){clearT();if(p.e)return joinPage(String(p.e));if(p.t!==undefined)return teacherLogin();homePage();}
+function homePage(){head('ذروة · امتحانات الرياضيات','الصف الأول المتوسط');
+ A.innerHTML=`<div class="hero"><h2>أهلاً بك 👋</h2><p>منصة الامتحانات الإلكترونية لرياضيات الصف الأول المتوسط (الفصل الأول والثاني).</p></div>
+ <div class="xgrid"><div class="card"><h3>🎓 أنا طالب</h3><p>اكتب رمز الامتحان الذي أرسله لك المدرّس:</p><div class="namebox" style="margin:0"><input id="code" inputmode="numeric" maxlength="6" placeholder="مثل 48271" class="xin"><button class="btn" id="go">دخول</button></div></div>
+ <div class="card"><h3>👨‍🏫 أنا مدرّس</h3><p>أنشئ امتحاناً من بنك الأسئلة وتابع نتائج طلابك مباشرة.</p><button class="btn gold" id="tl">دخول المدرّس</button></div></div>${CR}`;
+ $('#go').onclick=()=>{const c=$('#code').value.trim();if(c)joinPage(c);};$('#code').onkeydown=e=>{if(e.key==='Enter')$('#go').click();};$('#tl').onclick=teacherLogin;}
+
+/* ================= الطالب ================= */
+async function joinPage(code){head('الامتحان','جارٍ التحميل…');A.innerHTML='<div class="card empty">⏳ جارٍ تحميل الامتحان…</div>';
+ const saved=(()=>{try{return JSON.parse(localStorage.getItem('xa_'+code)||'null');}catch(e){return null;}})();
+ const r=await call('examInfo',{id:code});if(!r.ok){A.innerHTML=`<div class="card empty"><h3>⚠️ ${esc(r.err)}</h3><p><button class="btn" onclick="homePage()">رجوع</button></p></div>`;return;}
+ const ex=r.exam;head(ex.title,`${ex.n} سؤالاً · ${ex.minutes} دقيقة`);
+ A.innerHTML=`<div class="hero"><h2>📝 ${esc(ex.title)}</h2><p>عدد الأسئلة: <b>${ex.n}</b> · الوقت: <b>${ex.minutes} دقيقة</b> · الدرجة الكلية: <b>${ex.total}</b></p></div>
+ <div class="card" style="margin-top:14px">${ex.status!=='open'&&!saved?'<div class="note">⛔ الامتحان مغلق حالياً.</div>':''}
+ <label class="xl">الاسم الكامل</label><input id="nm" class="xin" maxlength="60" placeholder="الاسم الثلاثي" value="${esc(saved?saved.name:'')}">
+ <label class="xl">الشعبة (اختياري)</label><input id="cl" class="xin" maxlength="30" placeholder="مثل: أ" value="${esc(saved?saved.cls:'')}">
+ <div class="note">⏱️ يبدأ العدّ التنازلي فور ضغطك «ابدأ الامتحان»، وعند انتهاء الوقت يُسلَّم امتحانك تلقائياً.<br>🚫 لا تغادر صفحة الامتحان؛ كل خروج منها يُسجَّل ويراه المدرّس.<br>💾 أجوبتك تُحفظ تلقائياً، وإذا انقطع الإنترنت أعد فتح الرابط بالاسم نفسه لتكمل.</div>
+ <div class="chkrow"><button class="btn green" id="st" style="font-size:1.15rem">${saved?'أكمل امتحاني ▶':'ابدأ الامتحان ▶'}</button></div><div id="er" class="fb bad" hidden></div></div>${CR}`;
+ $('#st').onclick=async()=>{const name=$('#nm').value.trim(),cls=$('#cl').value.trim();if(name.split(' ').filter(Boolean).length<2){$('#er').hidden=false;$('#er').textContent='اكتب اسمك الثنائي أو الثلاثي.';return;}
+  $('#st').disabled=true;$('#st').textContent='⏳ جارٍ البدء…';const s=await call('start',{id:code,name,cls});
+  if(!s.ok){$('#er').hidden=false;$('#er').textContent=s.err;$('#st').disabled=false;$('#st').textContent='ابدأ الامتحان ▶';return;}
+  try{localStorage.setItem('xa_'+code,JSON.stringify({name,cls,aid:s.aid}));}catch(e){}examPage(code,s,name);};}
+function examPage(code,s,name){clearT();SKEW=s.now-Date.now();const qs=s.qs;const ans=Object.assign({},s.answers||{});let cur=0,dirty=false,tabs=0,sending=false,ended=false;
+ const left=()=>(s.endsAt-(Date.now()+SKEW))/1000;
+ A.innerHTML=`<div class="xbar"><div class="xtimer" id="tm">--:--</div><div style="flex:1;min-width:0"><b>${esc(name)}</b><div class="bar dk"><i id="pg" style="width:0"></i></div><small id="pgt"></small></div><button class="btn red" id="sub">تسليم</button></div>
+ <div class="xmap" id="map"></div><div class="card" id="qc"></div>
+ <div class="nav"><button class="btn ghost" id="pv">→ السابق</button><button class="btn" id="nx">التالي ←</button></div><div id="sv" class="xsv"></div>`;
+ const map=()=>{$('#map').innerHTML=qs.map((q,i)=>`<button class="${i===cur?'cur':''} ${has(i)?'done':''}" data-i="${i}">${i+1}</button>`).join('');$('#map').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;show();});
+  const n=qs.filter((_,i)=>has(i)).length;$('#pg').style.width=(n/qs.length*100)+'%';$('#pgt').textContent=`أجبت ${n} من ${qs.length}`;};
+ const has=i=>{const v=ans[i];return v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length);};
+ const show=()=>{const q=qs[cur];$('#qc').innerHTML=`<div class="qhead" style="margin:0 0 8px"><b>السؤال ${cur+1} من ${qs.length}</b><span style="flex:1"></span><span class="tag">${q.pts} درجة</span></div><div id="qh"></div>`;
+  renderXQ($('#qh'),q,ans[cur],v=>{ans[cur]=v;dirty=true;map();try{localStorage.setItem('xans_'+s.aid,JSON.stringify(ans));}catch(e){}});
+  $('#pv').disabled=cur===0;$('#nx').textContent=cur===qs.length-1?'مراجعة وتسليم ✔':'التالي ←';map();window.scrollTo(0,0);};
+ $('#pv').onclick=()=>{if(cur>0){cur--;show();}};$('#nx').onclick=()=>{if(cur<qs.length-1){cur++;show();}else confirmSubmit();};
+ const save=async(force)=>{if(sending||ended||(!dirty&&!force))return;sending=true;dirty=false;$('#sv').textContent='💾 جارٍ الحفظ…';const r=await call('save',{aid:s.aid,answers:ans,tabs});sending=false;
+  if(r.ok)$('#sv').textContent='✔ حُفظت أجوبتك';else if(r.done){finish({ok:false,err:'تم تسليم امتحانك.'});}else{dirty=true;$('#sv').textContent='⚠️ تعذّر الحفظ، سنعيد المحاولة… لا تغلق الصفحة';}};
+ const finish=async(pre)=>{if(ended)return;ended=true;clearT();document.removeEventListener('visibilitychange',vis);A.innerHTML='<div class="card empty">⏳ جارٍ تسليم الامتحان…</div>';
+  let r=pre;for(let k=0;k<4&&!r;k++){const x=await call('submit',{aid:s.aid,answers:ans,tabs});if(x.ok||!x.net)r=x;else await new Promise(z=>setTimeout(z,2500));}
+  if(!r){A.innerHTML=`<div class="card empty"><h3>⚠️ تعذّر الاتصال</h3><p>أجوبتك محفوظة في هذا الجهاز. تأكد من الإنترنت ثم اضغط:</p><button class="btn" id="rt">أعد المحاولة</button></div>`;ended=false;$('#rt').onclick=()=>finish();return;}
+  try{localStorage.removeItem('xans_'+s.aid);}catch(e){}doneP(r,code);};
+ const confirmSubmit=async()=>{const n=qs.length-qs.filter((_,i)=>has(i)).length;if(await ask(n?`لديك ${n} سؤالاً بلا إجابة. هل تريد التسليم الآن؟`:'هل تريد تسليم الامتحان الآن؟','نعم، سلّم'))finish();};
+ $('#sub').onclick=confirmSubmit;
+ const vis=()=>{if(document.hidden&&!ended){tabs++;dirty=true;}else if(!document.hidden&&!ended&&tabs){toast(`⚠️ سُجّل خروجك من الصفحة (${tabs})`);}};document.addEventListener('visibilitychange',vis);
+ try{const loc=JSON.parse(localStorage.getItem('xans_'+s.aid)||'null');if(loc){Object.assign(ans,loc);dirty=true;}}catch(e){}
+ let warned=false;TIMERS.push(setInterval(()=>{const l=left();const t=$('#tm');if(!t)return;t.textContent=fmtTime(l);t.className='xtimer'+(l<120?' low':'');if(l<60&&!warned){warned=true;tone(880,0,.2,'square',.08);toast('⏰ بقيت دقيقة واحدة!');}if(l<=0)finish();},250));
+ TIMERS.push(setInterval(()=>save(),12000));show();}
+function doneP(r,code){head('تم التسليم','');
+ if(!r.ok){A.innerHTML=`<div class="card empty"><h3>${esc(r.err)}</h3></div>${CR}`;return;}
+ const R=r.result;A.innerHTML=`<div class="card result" style="margin-top:16px"><h2>✅ تم تسليم امتحانك بنجاح</h2>${R?`<div class="big">${R.score} / ${R.total}</div><p>صحيح: <b>${R.correct}</b> · خطأ: <b>${R.wrong}</b> · بلا إجابة: <b>${R.blank}</b></p>`:'<p>سيعلن المدرّس النتائج لاحقاً.</p>'}</div>
+ ${r.review?`<h2 class="sec">مراجعة الأجوبة</h2>${r.review.map((x,i)=>`<div class="card xrev ${x.ok===true?'ok':'no'}"><b>${i+1}. ${x.ok===true?'✔':x.ok===false?'✘':'—'}</b> ${qTitle(x.q)} ${x.q.m||''}${x.q.fig||''}<div class="xa">الجواب الصحيح: ${ansHTML(x.q)}</div>${x.q.why?`<div class="why">${x.q.why}</div>`:''}</div>`).join('')}`:''}${CR}`;}
+/* عرض سؤال بلا تصحيح فوري */
+function renderXQ(host,q,val,onChange){host.innerHTML=`<div class="qtext">${q.q||(q.type==='cmp'?'قارن مستعملاً الرموز ( &lt; ، &gt; ، = ):':q.type==='order'?(q.dir==='asc'?'رتّب من الأصغر إلى الأكبر (اضغط بالترتيب):':'رتّب من الأكبر إلى الأصغر (اضغط بالترتيب):'):'')}</div>${q.m?`<div class="qmath">${q.m}</div>`:''}${q.fig||''}<div class="qbody"></div>`;const body=host.querySelector('.qbody');
+ if(q.type==='mc'){body.innerHTML=`<div class="opts">${q.choices.map((c,i)=>`<button class="opt ${val===i?'sel':''}" data-i="${i}">${c}</button>`).join('')}</div>`;body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{body.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');onChange(+b.dataset.i);});}
+ else if(q.type==='cmp'){const E=c=>c==='<'?'&lt;':c==='>'?'&gt;':'=';body.innerHTML=`<div class="cmprow"><span class="m">${q.x}</span><span class="slot">${val?E(val):'؟'}</span><span class="m">${q.y}</span></div><div class="cmpb">${['<','=','>'].map(c=>`<button data-g="${c}" class="${val===c?'sel':''}">${E(c)}</button>`).join('')}</div>`;
+  body.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{body.querySelector('.slot').innerHTML=E(b.dataset.g);body.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('sel',x===b));onChange(b.dataset.g);});}
+ else if(q.type==='order'){let seq=Array.isArray(val)?val.slice():[];const draw=()=>{body.innerHTML=`<div class="ordans">${seq.map(i=>`<span class="chip"><span class="m">${q.items[i].h}</span></span>`).join('')||'<small style="color:#94A3B8">اضغط العناصر بالترتيب</small>'}</div><div class="chips">${q.items.map((it,i)=>`<button class="chip ${seq.includes(i)?'used':''}" data-o="${i}"><span class="m">${it.h}</span></button>`).join('')}</div><div class="chkrow"><button class="btn ghost" id="ors">مسح الترتيب</button></div>`;
+   body.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(seq.includes(i))return;seq.push(i);onChange(seq.length===q.items.length?seq.slice():seq.slice());draw();});body.querySelector('#ors').onclick=()=>{seq=[];onChange('');draw();};};draw();}
+ else{let s=typeof val==='string'?val:'';const aF=q.frac!==false,aD=q.dec!==false;
+  body.innerHTML=`<div class="ansbox">${q.pre?`<span class="m" style="font-size:1.3rem">${q.pre}</span>`:''}<div class="disp"></div>${q.unit?`<b>${q.unit}</b>`:''}</div><div class="pad">${[7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button class="op" data-d="-">−</button><button class="del" data-k="x">⌫</button>${[4,5,6].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button class="op" data-d="." ${aD?'':'disabled'}>.</button><button class="op" data-d="/" ${aF?'':'disabled'}>⁄</button>${[1,2,3].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="0">0</button><button class="op" data-k="c">C</button></div>`;
+  const disp=body.querySelector('.disp');const draw=()=>{const m=s.match(/^(-?)(\d*)\/(\d*)$/);disp.innerHTML=!s?'<span class="ph">؟</span>':m?`${m[1]?'−':''}<span class="fr"><span>${m[2]||'&nbsp;'}</span><span>${m[3]||'&nbsp;'}</span></span>`:s.replace('-','−');};
+  const key=d=>{if(d==='x')s=s.slice(0,-1);else if(d==='c')s='';else if(d==='-')s=s.startsWith('-')?s.slice(1):'-'+s;else if(d==='.'){if(!/[.\/]/.test(s))s+=(s===''||s==='-'?'0':'')+'.';}else if(d==='/'){if(!/[.\/]/.test(s)&&/\d$/.test(s))s+='/';}else if(s.replace(/\D/g,'').length<12)s+=d;draw();onChange(parseF(s)?s:'');};
+  body.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>key(b.dataset.d||b.dataset.k));
+  const kd=e=>{if(!document.body.contains(body)){window.removeEventListener('keydown',kd);return;}if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-')key('-');else if(e.key==='.')key('.');else if(e.key==='/')key('/');else if(e.key==='Backspace'){key('x');e.preventDefault();}};window.addEventListener('keydown',kd);draw();}}
+
+/* ================= المدرّس ================= */
+let TPW='';try{TPW=sessionStorage.getItem('xpw')||'';}catch(e){}
+const ss={set:(k,v)=>{try{sessionStorage.setItem(k,v);}catch(e){}},del:k=>{try{sessionStorage.removeItem(k);}catch(e){}}};
+function teacherLogin(){head('لوحة المدرّس','');if(TPW)return dash();
+ A.innerHTML='<div class="card empty">⏳</div>';
+ call('status',{}).then(st=>{if(st.ok&&!st.init)return firstRun();
+ A.innerHTML=`<div class="card" style="margin-top:16px;max-width:460px;margin-inline:auto"><h3>🔐 دخول المدرّس</h3><label class="xl">كلمة المرور</label><input id="pw" type="password" class="xin"><div class="chkrow"><button class="btn" id="lg">دخول</button></div><div id="er" class="fb bad" hidden></div>${REAL?'<div class="note">نسيت كلمة المرور؟ افتح ملف «ذروة - بيانات الامتحانات» في Google Drive، وستجدها في ورقة «الإعدادات».</div>':'<div class="note">وضع التجربة: كلمة المرور <b>1234</b></div>'}</div>${CR}`;
+ const go=async()=>{const r=await call('login',{pw:$('#pw').value});if(!r.ok){$('#er').hidden=false;$('#er').textContent=r.err;return;}TPW=$('#pw').value;ss.set('xpw',TPW);dash();};$('#lg').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go();};});}
+function firstRun(){head('مرحباً بك 👋','أول تشغيل');
+ A.innerHTML=`<div class="hero"><h2>🎉 تم تثبيت منصة الامتحانات على حسابك</h2><p>خطوة أخيرة: اختر كلمة مرور خاصة بك لتدخل بها لوحة المدرّس. لا تعطها للطلاب.</p></div>
+ <div class="card" style="margin-top:14px;max-width:460px;margin-inline:auto"><label class="xl">كلمة المرور الجديدة</label><input id="p1" type="password" class="xin"><label class="xl">أعد كتابتها</label><input id="p2" type="password" class="xin"><div class="chkrow"><button class="btn green" id="sv">حفظ والدخول ✔</button></div><div id="er" class="fb bad" hidden></div></div>${CR}`;
+ $('#sv').onclick=async()=>{const a=$('#p1').value.trim(),b=$('#p2').value.trim();const er=$('#er');if(a.length<4){er.hidden=false;er.textContent='اكتب 4 أحرف أو أرقام على الأقل.';return;}if(a!==b){er.hidden=false;er.textContent='الكلمتان غير متطابقتين.';return;}
+  const r=await call('setPassword',{pw:a});if(!r.ok){er.hidden=false;er.textContent=r.err;return;}TPW=a;ss.set('xpw',a);toast('تم الحفظ ✔');dash();};}
+let APPURL='';
+async function dash(){clearT();head('لوحة المدرّس','امتحاناتي');A.innerHTML='<div class="card empty">⏳</div>';const r=await call('listExams',{pw:TPW});if(!r.ok){TPW='';ss.del('xpw');return teacherLogin();}APPURL=r.url||'';
+ A.innerHTML=`<div class="nav" style="margin-top:14px"><button class="btn green" id="nw">➕ امتحان جديد</button><button class="btn ghost" id="lo">خروج</button></div>
+ ${r.exams.length?`<div class="xlist">${r.exams.map(e=>`<div class="card xex"><div style="flex:1;min-width:0"><h3>${esc(e.title)}</h3><small>الرمز <b class="m">${e.id}</b> · ${e.n} سؤالاً · ${e.minutes} دقيقة · ${fmtDate(e.created)}</small><div class="xchips"><span class="${e.status==='open'?'on':'off'}">${e.status==='open'?'🟢 مفتوح':'🔴 مغلق'}</span><span>👥 دخل ${e.started}</span><span>✅ سلّم ${e.done}</span></div></div>
+  <div class="xbtns"><button class="btn" data-r="${e.id}">النتائج</button><button class="btn gold" data-l="${e.id}">الرابط</button><button class="btn ghost" data-s="${e.id}" data-st="${e.status}">${e.status==='open'?'إغلاق':'فتح'}</button></div></div>`).join('')}</div>`:'<div class="card empty"><h3>لا توجد امتحانات بعد</h3><p>اضغط «امتحان جديد» واختر الأسئلة من بنك الأسئلة.</p></div>'}${CR}`;
+ $('#nw').onclick=createPage;$('#lo').onclick=()=>{TPW='';ss.del('xpw');homePage();};
+ A.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>resultsPage(b.dataset.r));
+ A.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>linkBox(r.exams.find(e=>e.id===b.dataset.l)));
+ A.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{await call('setStatus',{pw:TPW,id:b.dataset.s,status:b.dataset.st==='open'?'closed':'open'});dash();});}
+function examLink(id){return (APPURL||location.href.split(/[?#]/)[0])+'?e='+id;}
+function linkBox(e){const url=examLink(e.id);const msg=`امتحان: ${e.title}\nالوقت: ${e.minutes} دقيقة\nادخل من الرابط واكتب اسمك:\n${url}`;
+ const d=document.createElement('div');d.className='xmodal';d.innerHTML=`<div class="card"><h3>🔗 رابط الامتحان</h3><p>${esc(e.title)} · الرمز <b class="m" style="font-size:1.4rem">${e.id}</b></p><input class="xin" readonly value="${esc(url)}" style="direction:ltr"><div class="nav" style="justify-content:center;flex-wrap:wrap"><button class="btn" id="cp">نسخ الرابط</button><a class="btn green" target="_blank" href="https://wa.me/?text=${encodeURIComponent(msg)}" style="text-decoration:none">إرسال بواتساب</a><button class="btn ghost" id="cl">إغلاق</button></div><div class="note">يمكن للطالب أيضاً فتح المنصة وكتابة الرمز ${e.id}.</div></div>`;
+ document.body.appendChild(d);d.querySelector('#cl').onclick=()=>d.remove();d.querySelector('#cp').onclick=()=>{const i=d.querySelector('input');i.select();try{navigator.clipboard.writeText(url).then(()=>toast('تم النسخ ✔'),()=>{document.execCommand('copy');toast('تم النسخ ✔');});}catch(x){document.execCommand('copy');toast('تم النسخ ✔');}};}
+/* ---- إنشاء امتحان من بنك الأسئلة ---- */
+function bankGroups(){const G=[];[1,2].forEach(c=>{const C=CH[c];C.lessons.forEach(l=>{const qs=(l.quiz||[]).concat(l.screens.filter(s=>s.q).map(s=>s.q));G.push({key:'L'+l.id,c,title:`الدرس ${l.id}: ${l.title}`,qs,lesson:l});});G.push({key:'T'+c,c,title:`اختبار الفصل ${c} (من الكتاب)`,qs:C.test});G.push({key:'P'+c,c,title:`الاختبار القبلي للفصل ${c}`,qs:C.pre});});return G;}
+function qShort(q){return `${qTitle(q)} ${q.m||''}${q.type==='mc'?`<div class="xch">${q.choices.map((c,i)=>`<span class="${i===q.a?'ok':''}">${c}</span>`).join('')}</div>`:''}`;}
+function createPage(){head('امتحان جديد','اختر الأسئلة والوقت');const G=bankGroups();const sel=new Map();let gc=0;
+ A.innerHTML=`<div class="card" style="margin-top:14px"><label class="xl">عنوان الامتحان</label><input id="ti" class="xin" maxlength="80" value="امتحان يومي - رياضيات الأول المتوسط">
+ <label class="xl">مدة الامتحان</label><div class="wbtns" style="justify-content:flex-start" id="du">${[[10,'يومي 10 د'],[15,'15 دقيقة'],[30,'30 دقيقة'],[45,'شهري 45 د'],[60,'فصلي ساعة'],[90,'ساعة ونصف']].map(([m,t])=>`<button class="wbtn ${m===15?'on':''}" data-m="${m}">${t}</button>`).join('')}<span class="wrow" style="margin:0"><input id="mi" type="number" min="1" max="300" value="15" class="xin" style="width:90px"> دقيقة</span></div>
+ <label class="xl">درجة كل سؤال</label><input id="pt" type="number" min="1" max="20" value="1" class="xin" style="width:90px">
+ <div class="xopts"><label><input type="checkbox" id="o1" checked> خلط ترتيب الأسئلة والخيارات لكل طالب (يقلّل الغش)</label><label><input type="checkbox" id="o2" checked> إظهار الدرجة للطالب بعد التسليم</label><label><input type="checkbox" id="o3"> إظهار الأجوبة الصحيحة للطالب بعد التسليم</label></div></div>
+ <h2 class="sec">بنك الأسئلة</h2><div class="wbtns" style="justify-content:flex-start"><button class="wbtn on" data-c="1">الفصل 1: الأعداد الصحيحة</button><button class="wbtn" data-c="2">الفصل 2: الأعداد النسبية</button></div><div id="bk"></div>
+ <div class="xsel"><b id="cnt">لم تختر أسئلة بعد</b><span style="flex:1"></span><button class="btn ghost" id="cn">إلغاء</button><button class="btn green" id="mk" disabled>إنشاء الامتحان ✔</button></div>`;
+ let chap=1;const upd=()=>{const n=sel.size,p=+$('#pt').value||1;$('#cnt').textContent=n?`المختار: ${n} سؤالاً · الدرجة الكلية ${n*p}`:'لم تختر أسئلة بعد';$('#mk').disabled=!n;};
+ const drawBank=()=>{$('#bk').innerHTML=G.filter(g=>g.c===chap).map((g,gi)=>`<details class="card xg" data-g="${g.key}"><summary><b>${g.title}</b><small> · ${g.qs.length} سؤالاً · المختار <span class="gc">${g.qs.filter(q=>sel.has(q.id)).length}</span></small></summary>
+   <div class="wbtns" style="justify-content:flex-start"><button class="wbtn" data-a="all">تحديد الكل</button><button class="wbtn" data-a="none">إلغاء التحديد</button><button class="wbtn" data-a="r5">اختر 5 عشوائياً</button>${g.lesson&&g.lesson.gen?'<button class="wbtn" data-a="gen">➕ 3 أسئلة جديدة بأرقام مختلفة</button>':''}</div>
+   <div class="xqs">${g.qs.map(q=>`<label class="xq"><input type="checkbox" data-q="${q.id}" ${sel.has(q.id)?'checked':''}><span>${qShort(q)}<span class="xa">الجواب: ${ansHTML(q)}</span></span></label>`).join('')}</div></details>`).join('');
+  $('#bk').querySelectorAll('details').forEach(d=>{const g=G.find(x=>x.key===d.dataset.g);const refresh=()=>{d.querySelector('.gc').textContent=g.qs.filter(q=>sel.has(q.id)).length;upd();};
+   d.querySelectorAll('[data-q]').forEach(cb=>cb.onchange=()=>{const q=g.qs.find(x=>x.id===cb.dataset.q);cb.checked?sel.set(q.id,q):sel.delete(q.id);refresh();});
+   d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='all')g.qs.forEach(q=>sel.set(q.id,q));else if(a==='none')g.qs.forEach(q=>sel.delete(q.id));else if(a==='r5')shuffle(g.qs.filter(q=>!sel.has(q.id))).slice(0,5).forEach(q=>sel.set(q.id,q));
+    else if(a==='gen'){genFrom(g.lesson,3).forEach(q=>{q.id='G'+(++gc)+'_'+Date.now().toString(36);g.qs.unshift(q);sel.set(q.id,q);});}const open=d.open;drawBank();const nd=$('#bk').querySelector(`[data-g="${g.key}"]`);if(nd)nd.open=open||true;upd();});});};
+ A.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{chap=+b.dataset.c;A.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));drawBank();});
+ A.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('#mi').value=b.dataset.m;A.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));});
+ $('#pt').oninput=upd;$('#cn').onclick=dash;drawBank();
+ $('#mk').onclick=async()=>{const p=+$('#pt').value||1;const qs=[...sel.values()].map(q=>Object.assign(JSON.parse(JSON.stringify(q,(k,v)=>v instanceof F?String(v):v)),{pts:p}));
+  $('#mk').disabled=true;$('#mk').textContent='⏳ جارٍ الإنشاء…';const r=await call('createExam',{pw:TPW,title:$('#ti').value.trim()||'امتحان',minutes:+$('#mi').value||15,shuffle:$('#o1').checked,showScore:$('#o2').checked,showAnswers:$('#o3').checked,qs});
+  if(!r.ok){toast(r.err);$('#mk').disabled=false;$('#mk').textContent='إنشاء الامتحان ✔';return;}await dash();linkBox(r.exam);};}
+/* ---- النتائج ---- */
+async function resultsPage(id){clearT();head('النتائج','');A.innerHTML='<div class="card empty">⏳</div>';
+ const load=async()=>{const r=await call('results',{pw:TPW,id});if(!r.ok){A.innerHTML=`<div class="card empty">${esc(r.err)}</div>`;return;}const ex=r.exam,now=r.now;head(ex.title,`الرمز ${ex.id} · ${ex.minutes} دقيقة`);
+  const rows=r.rows.slice().sort((a,b)=>(b.status==='done')-(a.status==='done')||(b.score||0)-(a.score||0));const done=rows.filter(x=>x.status==='done');const avg=done.length?(done.reduce((a,x)=>a+x.score,0)/done.length):0;
+  A.innerHTML=`<div class="nav" style="margin-top:12px;flex-wrap:wrap"><button class="btn ghost" id="bk2">→ امتحاناتي</button><button class="btn gold" id="ln">🔗 الرابط</button><button class="btn" id="rf">⟳ تحديث</button><button class="btn green" id="csv">⬇ تنزيل Excel (CSV)</button></div>
+  <div class="xstats"><div><b>${rows.length}</b><small>دخلوا</small></div><div><b>${done.length}</b><small>سلّموا</small></div><div><b>${rows.length-done.length}</b><small>يمتحنون الآن</small></div><div><b>${avg.toFixed(1)}</b><small>المعدل من ${ex.total}</small></div><div><b>${done.length?Math.max(...done.map(x=>x.score)):0}</b><small>أعلى درجة</small></div></div>
+  <div class="card" style="overflow-x:auto;padding:8px"><table class="xt"><tr><th>#</th><th>الاسم</th><th>الشعبة</th><th>الحالة</th><th>الدرجة</th><th>✔</th><th>✘</th><th>—</th><th>⚠️ خروج</th><th>الوقت</th></tr>
+  ${rows.map((x,i)=>{const live=x.status!=='done';const used=live?(now-x.start)/1000:((x.submitted||now)-x.start)/1000;return `<tr class="${live?'live':''}"><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.cls||'')}</td><td>${live?`🟡 يمتحن (أجاب ${x.answered}) · بقي ${fmtTime((x.endsAt-now)/1000)}`:'✅ أنهى'}</td><td><b>${live?'—':x.score+' / '+ex.total}</b></td><td>${live?'':x.correct}</td><td>${live?'':x.wrong}</td><td>${live?'':x.blank}</td><td class="${x.tabs?'warn':''}">${x.tabs||0}</td><td>${fmtTime(used)}</td></tr>`;}).join('')||'<tr><td colspan="10">لم يدخل أي طالب بعد. أرسل الرابط لطلابك.</td></tr>'}</table></div>
+  <h2 class="sec">تحليل الأسئلة</h2><div class="xan">${ex.qs.map((q,i)=>{const t=r.per[i],n=t.c+t.w+t.b,pc=n?Math.round(t.c/n*100):0;return `<div class="card"><div class="xanh"><b>${i+1}.</b> <span>${qTitle(q)} ${q.m||''}</span></div><div class="bar dk"><i style="width:${pc}%;background:${pc>=70?'#16A34A':pc>=40?'#F59E0B':'#E11D48'}"></i></div><small>${n?`${pc}% أجابوا صح (${t.c} صح · ${t.w} خطأ · ${t.b} بلا إجابة)`:'لا توجد إجابات بعد'}</small></div>`;}).join('')}</div>${CR}`;
+  $('#bk2').onclick=dash;$('#rf').onclick=load;$('#ln').onclick=()=>linkBox(ex);
+  $('#csv').onclick=()=>{const L=[['الاسم','الشعبة','الحالة','الدرجة','من','صحيح','خطأ','بلا إجابة','مرات الخروج','البداية','التسليم']].concat(rows.map(x=>[x.name,x.cls||'',x.status==='done'?'أنهى':'يمتحن',x.score??'',ex.total,x.correct??'',x.wrong??'',x.blank??'',x.tabs||0,fmtDate(x.start),fmtDate(x.submitted)]));
+   const csv='﻿'+L.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`نتائج-${ex.title}.csv`;document.body.appendChild(a);a.click();a.remove();
+   if(REAL)toast('النتائج محفوظة أيضاً في ورقة «النتائج» في Google Sheets');};};
+ await load();TIMERS.push(setInterval(()=>{if(document.querySelector('.xt'))load();},20000));}
+/* وضع التجربة */
+$('#dt').onclick=()=>{clearT();teacherLogin();};$('#ds').onclick=()=>{clearT();const ids=Object.keys(MOCK.exams);if(!ids.length){toast('أنشئ امتحاناً من واجهة المدرّس أولاً');return;}joinPage(ids[ids.length-1]);};
+$('#dr').onclick=async()=>{if(await ask('مسح كل بيانات التجربة؟','امسح')){localStorage.removeItem(MKEY);MOCK={settings:{password:'1234'},exams:{},attempts:{}};Object.keys(localStorage).filter(k=>/^xa|^xans_/.test(k)).forEach(k=>localStorage.removeItem(k));homePage();}};
+$('#hm').onclick=()=>{clearT();homePage();};
+boot();
+
+</script>
+</body></html>
